@@ -20,7 +20,7 @@ from utils.metric import get_euler6_error # 导入你熟悉的 6D 角度误差�
 def evaluate_lstm_model():
     # ------------------ 第一步：路径和测试集配置 ------------------
     dataset_dir = "/mnt/backup/Opposing-Magnet Pair System/dataset"
-    seq_length = 5  # 定义滑动窗口的长度（需与训练时保持绝对一致）
+    seq_length = 20  # 定义滑动窗口的长度（需与训练时保持绝对一致）
     model_path = "/mnt/backup/Opposing-Magnet Pair System/results/opposing-magne_10mm/best_test_model.pt"
 
     print("🚀 正在加载测试集（滑动窗口时序模式）...")
@@ -34,7 +34,7 @@ def evaluate_lstm_model():
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     
     # 【修复 1】：完美适配你的 MagneticLSTMTracker，使用无参初始化
-    model = MagneticLSTMTracker().to(device)
+    model = MagneticLSTMTracker(seq_len=seq_length).to(device)
 
     # 检查模型权重文件是否存在
     if os.path.exists(model_path):
@@ -61,6 +61,7 @@ def evaluate_lstm_model():
     # 开启模型的评估模式（这会关闭 Dropout 和 BatchNorm 的动态更新，保证测试准确）
     model.eval()
     print("🔮 正在通过显卡进行全量数据解算...")
+    cali_flag = torch.tensor([False]).to(device)
     
     # 使用 no_grad() 关闭梯度计算，大幅节省显存并提升推理速度
     with torch.no_grad():
@@ -78,7 +79,7 @@ def evaluate_lstm_model():
             angles_true = target_y[:, 3:6].numpy() # 后 3 维是真实的 Alpha, Beta, Gamma (度)
             
             # --- 执行前向传播计算 ---
-            outputs = model(seq_x)
+            outputs = model((cali_flag, seq_x))
             
             # 【修复 3】：动态自适应解包。兼容你模型 forward 函数的各种可能返回值
             if isinstance(outputs, tuple):
@@ -161,7 +162,31 @@ def evaluate_lstm_model():
                   f'Gamma Mean: {np.mean(sub_gamma):.3f}°, Median: {np.median(sub_gamma):.3f}°')
             
     print('=================================================================\n')
+    # ------------------ 追加的真实追踪精度揭秘代码 ------------------
+    
+    # 1. 提取所有的 Gamma 误差（rot_errors 是个二维矩阵，第 3 列索引为 2 就是 Gamma）
+    # 举例：这就像把全班所有人的物理成绩单独拿出来排成一列
+    all_gamma_errors = rot_errors[:, 2]
+    
+    # 2. 制作一个“过滤器”：只保留误差小于 90 度的样本
+    # 举例：因为物理二义性翻转的误差通常接近 180 度。我们把这部分因为“冷启动失忆”而完全猜反的极端离群值踢掉，看看模型正常发挥时的水平。
+    correct_branch_mask = all_gamma_errors < 90.0
+    
+    # 3. 用过滤器把正常的样本挑出来
+    # 举例：把符合条件的真实追踪误差装进一个新的数组 normal_gamma_errors 里
+    normal_gamma_errors = all_gamma_errors[correct_branch_mask]
+    
+    # 4. 打印剔除瞎猜后的真实成绩
+    print('\n==================== 🏆 剔除失忆瞎猜后的真实追踪精度 ====================')
+    # 计算模型猜对半区（未发生 180度 翻转）的成功率
+    success_rate = len(normal_gamma_errors) / len(all_gamma_errors) * 100
+    print('👉 模型锁定正确物理分支的样本占比: %.2f%%' % success_rate)
+    
+    # 打印剔除离群值后的纯净均值
+    print('🎯 真实追踪 Gamma 均值 (Mean): %.3f°' % np.mean(normal_gamma_errors))
+    print('========================================================================\n')
 
 # 确保只有在直接运行该脚本时，才触发评估函数
 if __name__ == "__main__":
+
     evaluate_lstm_model()
