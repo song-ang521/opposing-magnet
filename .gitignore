@@ -10,3 +10,11 @@ __pycache__/
 *.pt
 thumbs.db
 mnt/
+
+# Opposing-Magnet research artifacts (keep source/config/docs in Git)
+Opposing-Magnet Pair System/dataset/
+Opposing-Magnet Pair System/results/
+Opposing-Magnet Pair System/work/
+Opposing-Magnet Pair System/tmp/
+Opposing-Magnet Pair System/*.docx
+Opposing-Magnet Pair System - 副本/

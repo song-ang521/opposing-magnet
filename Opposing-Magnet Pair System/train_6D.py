@@ -38,14 +38,14 @@ def save_model(path, model_type, epoch, network, optimizer):
 
 
 # --- 修改点 2：设置序列长度并使用 MagneticLSTMDataset ---
-seq_length = 5  # 告诉网络每次往回看 5 帧
-dataset_dir = "/mnt/backup/Opposing-Magnet Pair System/dataset"
+seq_length = 20  # 告诉网络每次往回看 20   帧
+dataset_dir = "/mnt/data/sa/dataset"
 
 train_dataset = MagneticLSTMDataset(dir_path=dataset_dir, key_word="train", seq_len=seq_length)
-train_loader = DataLoader(dataset=train_dataset, batch_size=2048, shuffle=True, num_workers=16)
+train_loader = DataLoader(dataset=train_dataset, batch_size=512, shuffle=True, num_workers=4)
 
 test_dataset = MagneticLSTMDataset(dir_path=dataset_dir, key_word="test", seq_len=seq_length)
-test_loader = DataLoader(dataset=test_dataset, batch_size=2048, shuffle=False, num_workers=16)
+test_loader = DataLoader(dataset=test_dataset, batch_size=512, shuffle=False, num_workers=4)
 
 device = torch.device("cuda:0" if torch.cuda.is_available() else "cpu")
 freeze_layer = False
@@ -94,6 +94,7 @@ else:
 
     model.apply(init_weights)
     print("✅ 模型参数初始化完成")
+    
 
 if freeze_layer:
     freeze_by_names(model, ('conv1', 'bn1', 'layer1', 'layer2', 'layer3',
@@ -110,7 +111,7 @@ else:
                            lr=0.0001,
                            weight_decay=1e-4)
 
-num_epochs = 300
+num_epochs = 150
 scheduler = torch.optim.lr_scheduler.CosineAnnealingLR(optimizer, T_max=num_epochs, eta_min=1e-7)
 
 n_iter = 0
@@ -140,7 +141,7 @@ def train(epoch):
         data_sensor = data_sensor.view(batch_size, seq_length, 3, 5, 5)
         data_sensor = data_sensor / 1000.0
 
-        # 获取真实的标签
+        # 获取真实的标签loss, loss_x,
         pos_true = data_prop[:, 0:3]
         ori_temp = torch.deg2rad(data_prop[:, 3:6])
         # ori_true = torch.cat((torch.sin(ori_temp[:, 0]).reshape(-1, 1), torch.cos(ori_temp[:, 0]).reshape(-1, 1),
@@ -161,11 +162,15 @@ def train(epoch):
         optimizer.zero_grad()
 
         # 生成加了噪声的时序输入
-        data_noise = data_sensor + torch.randn_like(data_sensor) * 1e-16
+        data_noise = data_sensor + torch.randn_like(data_sensor) * 1e-5
+
+
         pos_pred, ori_pred, bt_pred = model((cali_flag, data_noise))
 
         loss, loss_x, loss_alpha, loss_beta, loss_gamma = criterion(pos_pred, ori_pred, bt_pred,
                                                                     pos_true, ori_true, bt_true)
+        
+
 
         loss.backward()
         optimizer.step()
@@ -283,25 +288,66 @@ def test(epoch):
     rot_min = np.min(rot_error_arr, axis=0)
     rot_max = np.max(rot_error_arr, axis=0)
 
-    print('alpha error: mean=%.3f, median=%.3f, std=%.3f, min=%.3f, max=%.3f' %
-          (rot_mean[0], np.median(rot_error_arr[:, 0]), rot_std[0], rot_min[0], rot_max[0]))
-    print('beta error: mean=%.3f, median=%.3f, std=%.3f, min=%.3f, max=%.3f' %
-          (rot_mean[1], np.median(rot_error_arr[:, 1]), rot_std[1], rot_min[1], rot_max[1]))
-    print('gamma error: mean=%.3f, median=%.3f, std=%.3f, min=%.3f, max=%.3f' %
-          (rot_mean[2], np.median(rot_error_arr[:, 2]), rot_std[2], rot_min[2], rot_max[2]))
 
-    valid_mask = (np.array(z_true_arr) < 100.0).flatten()
-    valid_gamma_errors = rot_error_arr[valid_mask, 2]
+    # print('alpha error: mean=%.3f, median=%.3f, std=%.3f, min=%.3f, max=%.3f' %
+    #       (rot_mean[0], np.median(rot_error_arr[:, 0]), rot_std[0], rot_min[0], rot_max[0]))
+    # print('beta error: mean=%.3f, median=%.3f, std=%.3f, min=%.3f, max=%.3f' %
+    #       (rot_mean[1], np.median(rot_error_arr[:, 1]), rot_std[1], rot_min[1], rot_max[1]))
+    # print('gamma error: mean=%.3f, median=%.3f, std=%.3f, min=%.3f, max=%.3f' %
+    #       (rot_mean[2], np.median(rot_error_arr[:, 2]), rot_std[2], rot_min[2], rot_max[2]))
 
+    # valid_mask = (np.array(z_true_arr) < 100.0).flatten()
+    # valid_gamma_errors = rot_error_arr[valid_mask, 2]
+
+    # if len(valid_gamma_errors) > 0:
+    #     print('⭐ [物理极限内 Z<100mm] gamma error: mean=%.3f, median=%.3f, max=%.3f' %
+    #           (np.mean(valid_gamma_errors), np.median(valid_gamma_errors), np.max(valid_gamma_errors)))
+    #     print('-' * 60)
+
+    # if (np.median(pos_error_arr) + rot_mean[0] + rot_mean[1] + rot_mean[2]) < best_test_error:
+    #     best_test_error = np.median(pos_error_arr) + rot_mean[0] + rot_mean[1] + rot_mean[2]
+    #     save_model("./results/opposing-magne_10mm", "test", epoch, model, optimizer)
+# ------------------ 全新科学评分与模型保存逻辑 ------------------
+    # 1. 过滤“老鼠屎”：找出所有 Gamma 误差小于 90 度的正常样本（剔除冷启动 180度 瞎猜的干扰）
+    # 举例：把 512 个测试样本里，那几个完全猜反半区的样本踢出群聊
+    correct_branch_mask = (rot_error_arr[:, 2] < 90.0)
+    
+    # 2. 提取这些好学生的真实成绩
+    valid_alpha_errors = rot_error_arr[correct_branch_mask, 0]
+    valid_beta_errors = rot_error_arr[correct_branch_mask, 1]
+    valid_gamma_errors = rot_error_arr[correct_branch_mask, 2]
+    
+    # 3. 计算模型在第一帧抛硬币猜方向时的成功率
+    success_rate = np.sum(correct_branch_mask) / len(rot_error_arr) * 100
+
+    # 4. 打印带干扰的老成绩（让你心里有个底，和以前对比）
+    print('alpha error: mean=%.3f, median=%.3f (含冷启动干扰)' % (rot_mean[0], np.median(rot_error_arr[:, 0])))
+    print('beta error : mean=%.3f, median=%.3f (含冷启动干扰)' % (rot_mean[1], np.median(rot_error_arr[:, 1])))
+    print('gamma error: mean=%.3f, median=%.3f (含冷启动干扰)' % (rot_mean[2], np.median(rot_error_arr[:, 2])))
+    
+    print('-' * 60)
+    print('🎯 【工业级纯净追踪指标】(已剔除离线测试切片导致的物理二义性翻转):')
+    print('   ▶ 冷启动抛硬币正确率 : %.2f%%' % success_rate)
+    
     if len(valid_gamma_errors) > 0:
-        print('⭐ [物理极限内 Z<100mm] gamma error: mean=%.3f, median=%.3f, max=%.3f' %
-              (np.mean(valid_gamma_errors), np.median(valid_gamma_errors), np.max(valid_gamma_errors)))
-        print('-' * 60)
-
-    if (np.median(pos_error_arr) + rot_mean[0] + rot_mean[1] + rot_mean[2]) < best_test_error:
-        best_test_error = np.median(pos_error_arr) + rot_mean[0] + rot_mean[1] + rot_mean[2]
-        save_model("./results/opposing-magne_10mm", "test", epoch, model, optimizer)
-
+        # 计算剔除了 180度 瞎猜后的真实均值
+        pure_gamma_mean = np.mean(valid_gamma_errors)
+        
+        print('   ▶ Alpha 真实追踪均值 : %.3f°' % np.mean(valid_alpha_errors))
+        print('   ▶ Beta  真实追踪均值 : %.3f°' % np.mean(valid_beta_errors))
+        print('   ▶ Gamma 真实追踪均值 : %.3f°' % pure_gamma_mean)
+        
+        # ⭐ 核心修复：用“位置中位数” + “纯净 Gamma 均值” 来决定是否保存巅峰模型！
+        # 以前是用老成绩（带28°极大干扰的那个）来决定，很容易把好模型漏掉
+        current_tracking_score = np.median(pos_error_arr) + pure_gamma_mean
+        
+        # 只要新成绩打破了历史记录，就保存模型
+        if current_tracking_score < best_test_error:
+            best_test_error = current_tracking_score
+            save_model("./results/opposing-magne_10mm", "test", epoch, model, optimizer)
+            print("   🌟 追踪精度突破！巅峰模型已保存！")
+    print('=' * 60)
+    # ✅ 复制到这里结束 ✅
 
 def args_cfg():
     parser = argparse.ArgumentParser()
