@@ -1,0 +1,161 @@
+{
+  "experiment_id": "E05",
+  "run_id": "smoke",
+  "dataset_id": "D05_sim_v1",
+  "mode": "smoke",
+  "verdict": "SMOKE_ONLY_NO_DATASET_FREEZE_CONCLUSION",
+  "dataset_freeze_conclusion_allowed": false,
+  "episode_count": 11,
+  "frame_count": 352,
+  "split_episode_counts": {
+    "train": 3,
+    "validation": 3,
+    "test": 5
+  },
+  "checks": {
+    "frozen_source_hashes": true,
+    "episode_count": true,
+    "split_manifest_row_count": true,
+    "split_manifest_identity": true,
+    "dataset_id_exact": true,
+    "frame_count_exact": true,
+    "dt_exact": true,
+    "episode_file_counts": true,
+    "unique_episode_ids": true,
+    "unique_group_ids": true,
+    "unique_episode_seeds": true,
+    "split_group_overlap_zero": true,
+    "split_seed_overlap_zero": true,
+    "npz_hash_fraction": true,
+    "json_hash_fraction": true,
+    "nonfinite_count_zero": true,
+    "workspace_violation_count_zero": true,
+    "rotation_orthogonality": true,
+    "rotation_determinant": true,
+    "angle_reconstruction": true,
+    "c2_rotation": true,
+    "single_forward_recheck": true,
+    "pair_forward_recheck": true,
+    "static_exact": true,
+    "single_axis_inactive_exact": true,
+    "hash_manifest_exact": true,
+    "recomputed_hash_manifest_exact": true,
+    "sensor_mapping_sentinel": true,
+    "window_boundary_seq1_train": true,
+    "window_boundary_seq1_validation": true,
+    "window_boundary_seq1_test": true,
+    "window_boundary_seq5_train": true,
+    "window_boundary_seq5_validation": true,
+    "window_boundary_seq5_test": true,
+    "window_boundary_seq20_train": true,
+    "window_boundary_seq20_validation": true,
+    "window_boundary_seq20_test": true,
+    "control_single_gamma": true,
+    "control_pair_c2": true,
+    "control_pair_gamma180_opposite": true,
+    "control_pair_gamma180_not_same": true,
+    "train_only_amplitude_factor_finite_positive": true
+  },
+  "failure_count": 0,
+  "max_metrics": {
+    "rotation_orthogonality": 5.135423819938996e-16,
+    "rotation_determinant_error": 4.440892098500626e-16,
+    "angle_reconstruction": 0.0,
+    "c2_rotation": 0.0,
+    "single_forward_residual": 0.0,
+    "pair_forward_residual": 0.0,
+    "static_change": 0.0,
+    "single_axis_inactive_change": 0.0
+  },
+  "random_walk_max_abs_correlation_by_split": {
+    "test": 0.5311731069633406
+  },
+  "controls": {
+    "sample_count": 256,
+    "single_gamma_d_plus_max": 0.0,
+    "pair_c2_d_plus_max": 7.949558208105947e-15,
+    "pair_gamma180_d_minus_max": 7.338179290985767e-15,
+    "pair_gamma180_d_plus_min": 1.9999999999999996
+  },
+  "window_metrics": {
+    "seq1_train": {
+      "expected_window_count": 96,
+      "actual_window_count": 96,
+      "cross_episode_window_count": 0,
+      "invalid_range_count": 0,
+      "passed": true
+    },
+    "seq1_validation": {
+      "expected_window_count": 96,
+      "actual_window_count": 96,
+      "cross_episode_window_count": 0,
+      "invalid_range_count": 0,
+      "passed": true
+    },
+    "seq1_test": {
+      "expected_window_count": 160,
+      "actual_window_count": 160,
+      "cross_episode_window_count": 0,
+      "invalid_range_count": 0,
+      "passed": true
+    },
+    "seq5_train": {
+      "expected_window_count": 84,
+      "actual_window_count": 84,
+      "cross_episode_window_count": 0,
+      "invalid_range_count": 0,
+      "passed": true
+    },
+    "seq5_validation": {
+      "expected_window_count": 84,
+      "actual_window_count": 84,
+      "cross_episode_window_count": 0,
+      "invalid_range_count": 0,
+      "passed": true
+    },
+    "seq5_test": {
+      "expected_window_count": 140,
+      "actual_window_count": 140,
+      "cross_episode_window_count": 0,
+      "invalid_range_count": 0,
+      "passed": true
+    },
+    "seq20_train": {
+      "expected_window_count": 39,
+      "actual_window_count": 39,
+      "cross_episode_window_count": 0,
+      "invalid_range_count": 0,
+      "passed": true
+    },
+    "seq20_validation": {
+      "expected_window_count": 39,
+      "actual_window_count": 39,
+      "cross_episode_window_count": 0,
+      "invalid_range_count": 0,
+      "passed": true
+    },
+    "seq20_test": {
+      "expected_window_count": 65,
+      "actual_window_count": 65,
+      "cross_episode_window_count": 0,
+      "invalid_range_count": 0,
+      "passed": true
+    }
+  },
+  "derived_constants": {
+    "dataset_id": "D05_sim_v1",
+    "amplitude_matching_factor": 0.12421065415096416,
+    "definition": "median_train_norm_pair / median_train_norm_single",
+    "train_frame_count": 96,
+    "validation_contribution_frame_count": 0,
+    "test_contribution_frame_count": 0,
+    "pose_dependent_scaling": false
+  },
+  "dataset_root_digest": "3977ae4b4dc8c379779669e5ce1a515f57e03b444ebb53c878142d6ebf957d97",
+  "generated_at_utc": "2026-08-18T08:20:43.406555+00:00",
+  "limitations": [
+    "理想偶极子零噪声数据",
+    "不支持真实噪声、真机精度或Sim-to-Real结论",
+    "严格C2等价分支仍存在"
+  ]
+}

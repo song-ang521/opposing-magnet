@@ -1,0 +1,15 @@
+E05 smoke 数据生成开始：episode=11，每个episode帧数=32
+[001/011] train      static                     smoke_ep000
+[002/011] validation x_translation              smoke_ep001
+[003/011] test       y_translation              smoke_ep002
+[004/011] train      z_translation              smoke_ep003
+[005/011] validation alpha_rotation             smoke_ep004
+[006/011] test       beta_rotation              smoke_ep005
+[007/011] train      gamma_rotation             smoke_ep006
+[008/011] validation multi_axis_rotation        smoke_ep007
+[009/011] test       decoupled_random_walk      smoke_ep008
+[010/011] test       unseen_lissajous_6d        smoke_ep009
+[011/011] test       unseen_piecewise_mixed     smoke_ep010
+E05 smoke 数据生成完成。
+数据集根摘要：3977ae4b4dc8c379779669e5ce1a515f57e03b444ebb53c878142d6ebf957d97
+说明：原控制台管道日志受Windows编码影响出现乱码，本文件按实际生成记录重新整理为UTF-8中文；数据文件及其哈希未发生变化。

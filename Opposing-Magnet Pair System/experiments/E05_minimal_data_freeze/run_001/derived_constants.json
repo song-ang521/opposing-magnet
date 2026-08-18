@@ -1,0 +1,9 @@
+{
+  "dataset_id": "D05_sim_v1",
+  "amplitude_matching_factor": 0.16264356511107592,
+  "definition": "median_train_norm_pair / median_train_norm_single",
+  "train_frame_count": 41472,
+  "validation_contribution_frame_count": 0,
+  "test_contribution_frame_count": 0,
+  "pose_dependent_scaling": false
+}

@@ -1,0 +1,29 @@
+{
+  "experiment_id": "E00-A",
+  "checkpoint_path": "results/opposing-magne_10mm/best_test_model.pt",
+  "legacy_commit": "8d54b2e3f49a15606957c588cb12367918d167f2",
+  "legacy_project_prefix": "Opposing-Magnet Pair System",
+  "legacy_result_paths": [
+    "results/csv_data/6DoF_data_1.csv",
+    "results/csv_data/6DoF_data_2.csv",
+    "results/plots/6DoF_view_data_1.png",
+    "results/plots/6DoF_view_data_2.png",
+    "results/plots/real_trajectory_data_1.png",
+    "results/plots/trajectory_test_z_101mm_ep054.png",
+    "results/plots/trajectory_test_z_102mm_ep027.png"
+  ],
+  "expected_model": {
+    "class": "MagneticLSTMTracker",
+    "sequence_length": 5,
+    "residual_blocks": [2, 2, 2],
+    "feature_width": 256,
+    "lstm_hidden_width": 128,
+    "lstm_layers": 2,
+    "output": "position(3) + orientation sin/cos(6) + bt(1)"
+  },
+  "safety": {
+    "allow_arbitrary_pickle_globals": false,
+    "load_tensor_values": false,
+    "modify_checkpoint": false
+  }
+}
