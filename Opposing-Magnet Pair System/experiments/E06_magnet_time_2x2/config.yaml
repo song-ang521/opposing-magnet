@@ -1,0 +1,251 @@
+{
+  "experiment_id": "E06",
+  "run_id": "run_001",
+  "status": "PRE_REGISTERED",
+  "drafted_on": "2026-08-19",
+  "preregistered_on": "2026-08-19",
+  "researcher_plan_approved": true,
+  "formal_execution_authorized": false,
+  "protocol": {
+    "path": "docs/experiment_protocol.md",
+    "version": "v1.2"
+  },
+  "question": "在冻结理想数据和公平预算下，定位性能改善分别来自磁源结构还是5帧时间信息？",
+  "dataset": {
+    "dataset_id": "D05_sim_v1",
+    "root": "data/simulated/D05_sim_v1",
+    "manifest": "data/simulated/D05_sim_v1/manifest.csv",
+    "splits": "data/simulated/D05_sim_v1/splits.csv",
+    "dataset_root_digest_sha256": "d792c659f4087df110d262545274f399ce98a8c6a02af3a1f57b31aa9c370678",
+    "e05_verdict": "DATASET_FREEZE_PASS",
+    "noise_model": "none",
+    "field_unit_stored": "T",
+    "position_unit_stored": "m",
+    "orientation_authority": "rotation_matrix",
+    "c2_authority": "rotation_matrix_c2",
+    "large_data_committed_to_git": false
+  },
+  "input_view": {
+    "signed_components": true,
+    "component_order": ["Bx", "By", "Bz"],
+    "cnn_mapping": "[T,25,3] -> [T,5,5,3] -> [T,3,5,5]",
+    "single_array": "B_single_T",
+    "pair_array": "B_pair_T",
+    "single_global_amplitude_factor": 0.16264356511107592,
+    "factor_definition": "median_train_norm_pair / median_train_norm_single",
+    "factor_source": "experiments/E05_minimal_data_freeze/run_001/derived_constants.json",
+    "pair_factor": 1.0,
+    "pose_dependent_scaling_allowed": false,
+    "validation_or_test_fit_allowed": false,
+    "unit_conversion_after_factor": 1000000.0,
+    "unit_after_conversion": "microtesla",
+    "additional_fitted_normalization": "none",
+    "forbidden_features": [
+      "timestamp_s",
+      "frame_index",
+      "episode_id",
+      "group_id",
+      "family",
+      "split",
+      "file_name",
+      "pose_label",
+      "branch_label"
+    ]
+  },
+  "cells": {
+    "A": {"condition": "single", "sequence_length": 1, "role": "single_frame_single_magnet"},
+    "B": {"condition": "single", "sequence_length": 5, "role": "temporal_single_magnet"},
+    "C": {"condition": "opposing_pair", "sequence_length": 1, "role": "single_frame_opposing_pair"},
+    "D": {"condition": "opposing_pair", "sequence_length": 5, "role": "temporal_opposing_pair"}
+  },
+  "alignment": {
+    "episode_frames": 256,
+    "target_frame_start": 4,
+    "target_frame_end": 255,
+    "targets_per_episode": 252,
+    "same_target_frames_all_cells": true,
+    "cross_episode_windows_allowed": 0,
+    "target_is_window_last_frame": true,
+    "window_counts": {
+      "train": 40824,
+      "validation": 13608,
+      "test": 21168
+    },
+    "episode_counts": {
+      "train": 162,
+      "validation": 54,
+      "test": 84
+    }
+  },
+  "position_target": {
+    "center_m": [0.0, 0.0, 0.10],
+    "half_range_m": [0.06, 0.06, 0.05],
+    "formula": "(position_m - center_m) / half_range_m"
+  },
+  "model": {
+    "name": "E06PoseNet",
+    "same_definition_and_parameter_count_all_cells": true,
+    "frame_encoder": [
+      {"type": "conv2d", "in_channels": 3, "out_channels": 32, "kernel_size": 3, "padding": 1},
+      {"type": "group_norm", "groups": 8, "channels": 32},
+      {"type": "relu"},
+      {"type": "conv2d", "in_channels": 32, "out_channels": 64, "kernel_size": 3, "padding": 1},
+      {"type": "group_norm", "groups": 8, "channels": 64},
+      {"type": "relu"},
+      {"type": "adaptive_avg_pool_2d", "output_size": [1, 1]},
+      {"type": "linear", "in_features": 64, "out_features": 128},
+      {"type": "relu"}
+    ],
+    "temporal_core": {
+      "type": "lstm",
+      "input_size": 128,
+      "hidden_size": 128,
+      "num_layers": 1,
+      "batch_first": true,
+      "bidirectional": false,
+      "initial_state": "zeros_per_window",
+      "state_carry_across_windows": false,
+      "readout": "last_step"
+    },
+    "heads": {
+      "position_normalized": 3,
+      "rotation_6d": 6
+    },
+    "rotation_conversion": "Gram-Schmidt continuous 6D to SO(3)",
+    "calibration_autoencoder": false,
+    "estimated_parameter_count_before_implementation": "about 160k; exact count must be frozen by audit"
+  },
+  "loss": {
+    "total": "position_smooth_l1 + c2_chordal",
+    "position": {
+      "type": "smooth_l1",
+      "beta": 0.05,
+      "reduction": "mean_over_components_then_samples",
+      "weight": 1.0
+    },
+    "orientation": {
+      "type": "c2_minimum_normalized_squared_frobenius",
+      "formula": "min(||Rhat-R||_F^2, ||Rhat-R_c2||_F^2) / 8",
+      "weight": 1.0
+    },
+    "euler_loss": false,
+    "gamma_special_weight": false,
+    "z_region_sample_weight": false,
+    "pair_augmentation": false,
+    "continuity_postprocessing": false,
+    "label_anchor": false
+  },
+  "training": {
+    "formal_seeds": [2026081961, 2026081962, 2026081963],
+    "smoke_seed": 2026081960,
+    "paired_seed_across_cells": true,
+    "determinism": {
+      "seed_python": true,
+      "seed_numpy": true,
+      "seed_torch_cpu": true,
+      "seed_torch_cuda_all": true,
+      "torch_use_deterministic_algorithms": true,
+      "cudnn_deterministic": true,
+      "cudnn_benchmark": false,
+      "dataloader_shuffle_generator_seeded": true,
+      "dataloader_worker_seeded": true
+    },
+    "optimizer": "AdamW",
+    "learning_rate": 0.001,
+    "weight_decay": 0.0001,
+    "batch_size": 128,
+    "epochs": 50,
+    "early_stopping": false,
+    "scheduler": "none",
+    "gradient_clip_norm": 1.0,
+    "checkpoint_selection": "minimum full-validation total_loss; earliest epoch wins ties",
+    "formal_run_count": 12,
+    "mixed_precision": false,
+    "test_during_training": false
+  },
+  "smoke": {
+    "epochs": 2,
+    "uses_test_split": false,
+    "scientific_conclusion_allowed": false,
+    "required_checks": [
+      "shape_and_dtype",
+      "finite_forward_backward",
+      "same_target_identity_all_cells",
+      "no_cross_episode_window",
+      "rotation_orthogonality",
+      "checkpoint_roundtrip",
+      "metrics_direction_sentinel",
+      "output_write"
+    ]
+  },
+  "evaluation": {
+    "test_open_condition": "all 12 validation-selected checkpoints and hashes locked",
+    "test_runs_per_checkpoint": 1,
+    "statistical_unit": "episode nested within training seed",
+    "primary_orientation_metric": "episode_c2_geodesic_rmse_deg",
+    "required_position_metric": "episode_position_rmse_mm",
+    "raw_so3_metric": "diagnostic",
+    "euler_metrics": "diagnostic_only",
+    "branch_assignment": "argmin(d(Rhat,R), d(Rhat,R_c2)); tie goes to R",
+    "branch_claim": "diagnostic output stability only; not absolute identity recovery",
+    "bootstrap": {
+      "type": "two_stage_paired_seed_then_episode",
+      "replicates": 10000,
+      "confidence_interval": 0.95,
+      "bootstrap_seed": 2026081969
+    },
+    "pre_registered_strata": [
+      "all",
+      "in_distribution",
+      "unseen",
+      "family",
+      "z_bin_equal_width_3",
+      "beta_bin_equal_width_3"
+    ]
+  },
+  "contrasts": {
+    "structure_single_frame": "C-A",
+    "structure_temporal": "D-B",
+    "time_single_magnet": "B-A",
+    "time_opposing_pair": "D-C",
+    "interaction_auxiliary": "(D-C)-(B-A)"
+  },
+  "decision": {
+    "minimum_practical_relative_reduction": 0.05,
+    "support_requires_ci_lower_gt": 0.0,
+    "support_requires_all_three_seed_directions_positive": true,
+    "structure_supported_requires": ["C>A supported", "D>B supported"],
+    "time_supported_requires": ["B>A supported", "D>C supported"],
+    "context_dependent_if_only_one_context_supported": true,
+    "negative_practical_effect_requires_both_ci_upper_lt": 0.05,
+    "otherwise": "INCONCLUSIVE"
+  },
+  "source_entries_planned": [
+    "e06_dataset.py",
+    "e06_model.py",
+    "e06_train.py",
+    "e06_evaluate.py",
+    "e06_audit.py"
+  ],
+  "commands": {
+    "smoke": "python e06_train.py --config experiments/E06_magnet_time_2x2/config.yaml --smoke",
+    "formal_train_template": "python e06_train.py --config experiments/E06_magnet_time_2x2/config.yaml --cell <A|B|C|D> --seed <formal_seed> --formal",
+    "pre_run_audit": "python e06_audit.py --config experiments/E06_magnet_time_2x2/config.yaml --stage pre_run",
+    "locked_test": "python e06_evaluate.py --config experiments/E06_magnet_time_2x2/config.yaml --locked-test"
+  },
+  "preregistration_lock_path": "experiments/E06_magnet_time_2x2/preregistration.lock.json",
+  "preregistration_lock_must_include": [
+    "plan_sha256",
+    "config_sha256",
+    "manifest_sha256",
+    "splits_sha256",
+    "derived_constants_sha256",
+    "dataset_root_digest_sha256"
+  ],
+  "pre_run_audit_must_add": [
+    "source_entry_sha256",
+    "exact_model_parameter_count",
+    "smoke_verdict",
+    "four_cell_identity_verdict"
+  ]
+}

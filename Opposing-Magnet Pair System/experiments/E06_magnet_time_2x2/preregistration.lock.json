@@ -1,0 +1,26 @@
+{
+  "experiment_id": "E06",
+  "run_id": "run_001",
+  "status": "PRE_REGISTERED",
+  "researcher_approved_on": "2026-08-19",
+  "formal_training_authorized": false,
+  "hash_algorithm": "sha256",
+  "frozen_files": {
+    "experiments/E06_magnet_time_2x2/plan.md": "ee22d72d0631f9c9d28d5a0fa08b0988a0bc7e15c1b381be38dd1902ecb58486",
+    "experiments/E06_magnet_time_2x2/config.yaml": "07056443bf891290c1a1ad67c44ba5065cf750e27337371eb893116cd74c09e1",
+    "data/simulated/D05_sim_v1/manifest.csv": "7c0ca09e65995722147924f497f87c91fb19e0eea758b7f8787ae451214544cf",
+    "data/simulated/D05_sim_v1/splits.csv": "08fbd500c376edfa2120deb5bee335b3f772d26bca29ae91bf8f60386686803e",
+    "experiments/E05_minimal_data_freeze/run_001/derived_constants.json": "7988794b3472ad2e9fa96b7fc6d2a1eb0bb007b771ede86e926ea145a2fc575a"
+  },
+  "dataset_root_digest_sha256": "d792c659f4087df110d262545274f399ce98a8c6a02af3a1f57b31aa9c370678",
+  "frozen_scientific_choices": {
+    "cells": "single/opposing_pair x seq_len=1/5",
+    "aligned_target_frames": "4..255 in every episode",
+    "input_view": "signed global-amplitude-matched field; T to microtesla only",
+    "model_fairness": "same E06PoseNet definition and parameter count for all cells",
+    "orientation": "continuous rotation-6D output with C2 quotient loss and metrics",
+    "formal_budget": "4 cells x 3 seeds x 50 fixed epochs; batch size 128",
+    "test_rule": "locked test only after all 12 validation-selected checkpoints are frozen"
+  },
+  "next_gate": "implementation, Smoke, independent pre-run audit, then separate researcher authorization for formal training"
+}
