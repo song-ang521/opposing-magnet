@@ -234,3 +234,88 @@
 - 允许结论：`D05_sim_v1` 是可用于E06/E07理想仿真公平对照的episode-safe、可追溯数据版本；
 - 禁止外推：不得据此宣称真实噪声鲁棒性、真机精度、Sim-to-Real性能或消除严格C2分支；
 - 下一步唯一事项：预注册E06磁源结构×时间信息2×2核心对照；确认方案前不训练模型。
+
+## 2026-08-20
+
+### E06 服务器执行环境、Smoke 与训练前审计完成
+
+- 当前阶段：E06 磁源结构×时间信息2×2核心对照的正式训练前门禁；
+- 科研状态：保持 `PRE_REGISTERED`；工程判定为
+  `PRE_RUN_AUDIT_PASS_WAITING_FORMAL_AUTHORIZATION`；
+- SSH链路：Windows本机Codex经现有别名 `5090` 连接Ubuntu服务器
+  `413ubuntu`，未修改Windows SSH配置，未在服务器安装或登录Codex；
+- 旧项目保护：`/home/sa/Opposing-Magnet Pair System` 仅作只读审计，未修改；
+  E06使用独立工作区 `/home/sa/opposing-magnet-e06`；
+- 代码身份：分支 `recovery/windows-20260817`，提交
+  `5af05f2c8977872a85041aad68b863053a17272e`；
+- 数据身份：D05共606个文件，600项内容哈希全部通过，规范化根摘要为
+  `d792c659f4087df110d262545274f399ce98a8c6a02af3a1f57b31aa9c370678`；
+- 环境：沿用旧venv中的PyTorch 2.11.0+cu128，在独立目录
+  `/home/sa/e06_deps` 提供NumPy 1.26.4与Matplotlib 3.9.4；RTX 5090与
+  Quadro RTX 5000均通过CUDA张量检查，E06预定使用GPU 0；
+- 完整性事件：首次Windows快照因CRLF改变预注册文件字节哈希而被门禁拒绝；
+  在Smoke前按固定Git blob和冻结原件恢复后，5项预注册锁全部匹配；该事件未产生
+  参数更新或科学结果；
+- Smoke前检查：13/13无训练指标测试通过，静态preflight通过，四组模型参数量均为
+  161,065，测试集未打开；
+- Smoke：A/B/C/D四组各运行2 epoch，全部完成，判定
+  `SMOKE_PASS_NO_SCIENTIFIC_CONCLUSION`；这些损失值仅证明工程链路可运行，
+  不用于比较四组科学性能；
+- Smoke后检查：13/13指标测试再次通过，pre-run audit判定
+  `PRE_RUN_AUDIT_PASS`；
+- 硬停止：未创建 `formal_authorization.json`，未启动12次正式训练，未运行
+  locked-test；
+- 回传产物：
+  `C:/Users/songangwork.DESKTOP-E7SDGCJ/Desktop/E06_server_artifacts/2026-08-20_pre_run`；
+  服务器归档SHA-256为
+  `db6dee03087f28e399b2be5259f8f0bf2d077dd5059e45d08d5ada3049f9370c`；
+- 工作方式：本机负责联网、审查、文档和代码控制；服务器只负责SSH下的环境检查、
+  GPU运行与产物生成，详见 `docs/windows_ssh_gpu_workflow.md`；
+- 下一步唯一事项：研究者审阅本次训练前记录后，明确决定是否授权E06正式12次训练；
+  收到授权前不得运行正式训练或打开冻结测试集。
+
+### E06 正式训练已授权并启动
+
+- 研究者授权消息：`开始训练`；
+- 状态从 `PRE_REGISTERED` 转为 `RUNNING`；
+- 授权绑定config哈希
+  `07056443bf891290c1a1ad67c44ba5065cf750e27337371eb893116cd74c09e1`
+  与服务器pre-run audit哈希
+  `7402671ed3f0b74a878fe2dbf6b73f5c7218c2ee16a2a88fd38f5890aea24c4f`；
+- 运行预算：A/B/C/D四组、每组三个预注册seed、每次50 epoch，共12次；
+- 执行方式：全部在RTX 5090上串行运行，后台PID `2254690`；
+- 启动日志：`cell=A, seed=2026081961` 已开始，GPU显存已占用；
+- 结果目录：服务器
+  `/home/sa/opposing-magnet-e06/Opposing-Magnet Pair System/experiments/E06_magnet_time_2x2/run_001/`；
+- 边界：授权仅覆盖训练和validation选优，不覆盖冻结测试；训练中不修改预注册配置，
+  不依据中间损失调参；
+- 下一步唯一事项：监控训练完成状态并核验12个checkpoint/history及哈希，之后再决定
+  是否进入冻结测试Gate。
+
+### E06 正式训练完成性审计通过
+
+- 服务器后台训练于2026-08-20 17:19:07结束，退出码为0；
+- A/B/C/D四组、每组三个预注册seed均完成50 epoch，共12份history和12个
+  validation选优checkpoint；
+- 12份history中的最优轮次与最小validation total loss一致，checkpoint实际哈希与
+  history记录一致；
+- checkpoint与history两个哈希清单复核通过，12个START和12个DONE日志标记齐全；
+- 同一seed在四组中的初始权重哈希一致，train/validation样本身份摘要在12组间一致；
+- 冻结源码、plan、config和预注册锁未变化；
+- `test`目录和 `checkpoint_lock.json` 均不存在，授权中的
+  `locked_test_authorized=false`，冻结测试仍未打开；
+- 结论边界：本次只证明正式训练完整执行并产出可锁定checkpoint，不形成E06结构效应、
+  时间效应或测试性能结论；
+- 下一步唯一事项：独立锁定12个checkpoint后，再由研究者决定是否授权冻结测试评价。
+
+### 旧 Gamma180 调试记录完成历史归档复审
+
+- 原Word保留不改，SHA-256为
+  `102fb7942de62b302bf2632ffecd33b07571add69ac552e627202368f9fada6b`；
+- 文档定位为“历史调试与科研风险记录”，不作为当前论文正式证据；
+- 可复用内容包括输入reshape/单位/序列检查、测试集选模风险、数据与轨迹偏置、
+  episode等权统计、困难轨迹和angle wrapping诊断；
+- “主要二义性已经解决”、Gamma-only `+180°` 等同严格二义性、以
+  `Gamma error < 90°` 判定物理分支等表述已废弃或降级；
+- 详细审查已并入 `experiments/E00_legacy_local_audit/notes.md`，未新增重复长文档；
+- 当前权威物理结论继续以E01/E02正式记录和科研总纲为准。

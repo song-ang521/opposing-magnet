@@ -66,3 +66,40 @@ python audit_legacy_checkpoint.py
 E00-A 本地来源与兼容性审计完成。后续确认服务器和当前可访问 GitHub 仓库均未发现目标对置磁体原始 `dataset/`，且研究者决定不使用重新生成的数据复现。E00 因此以 `CLOSED_WITH_LIMITATION` 收口：旧 checkpoint 和历史结果可作为来源明确的历史基线，但不能重新计算原测试集全量指标，也不能承担新论文的核心因果证明。
 
 `checkpoint_audit.json` 保留审计运行当时的 `WAITING_FOR_ORIGINAL_DATASET` 原始状态，不回写生成结果；本段决策记录是其后的项目级收口决定。`server_recovery_checklist.md` 仅作为历史恢复清单保留，不再是当前任务。
+
+## 旧 Gamma180 调试文档复审（2026-08-20）
+
+- 原件：`docs/磁定位系统_Gamma180度跳变_调试记录_组会汇报版_晚间完善.docx`；
+- 原件 SHA-256：
+  `102fb7942de62b302bf2632ffecd33b07571add69ac552e627202368f9fada6b`；
+- 归档定位：**历史调试与科研风险记录，不是当前论文的正式科学证据**；
+- E00 状态保持 `CLOSED_WITH_LIMITATION`，本次复审不恢复旧数据复现任务。
+
+### 可以继续使用的内容
+
+1. 75维输入 reshape、单位换算和 `seq_len` 一致性检查，可作为旧代码工程缺陷记录；
+2. 旧流程曾用测试集参与 checkpoint 选择，该结果不能视为无偏冻结测试结论；
+3. Alpha/Beta、Z区间、轨迹模板和episode数量存在结构性偏置，可解释旧结果为什么可能虚高；
+4. sequence加权与episode等权可能给出明显不同的总体判断，后续应保留episode等权统计；
+5. 困难episode集中于复杂 `random_walk` 的现象，可作为E07压力场景设计线索；
+6. 对周期角先计算圆周差再判断跳变的处理方向正确，但只能作为Gamma辅助诊断；
+7. CNN/LSTM/Gamma Head投影分析和V1/V2 Pair Loss只描述旧checkpoint与旧协议下的内部现象，保留为失败尝试与机制假设。
+
+### 已废弃或必须降级的表述
+
+1. 文档中的“主要二义性已经/基本解决”不再作为项目结论；
+2. 文档的Synthetic Pair固定位置、Alpha、Beta，仅令 `Gamma+180°`。在E01冻结理想模型中该变换满足有符号磁场整体反号 `B'=-B`，因此它只检验网络区分反号输入的能力，不检验严格同场C2分支；
+3. `Gamma error < 90°`、`>150° jump` 和Gamma圆周差可以继续作为旧链路诊断量，但不能作为物理分支身份或严格二义性的主要判据；
+4. V1/V2数值不得进入当前论文核心结果，也不得用于中途修改E06预注册模型、损失或评价方案；
+5. 仅凭真实板预测Gamma曲线不能判断真实branch switching；真实结论仍需要外部姿态真值并先排除angle wrapping。
+
+### 当前权威解释与使用规则
+
+- 当前物理定义以 `experiments/E01_E02_symmetry_audit/notes.md` 和
+  `docs/research_master_plan.md` 为准；
+- Gamma-only `+180°` 是反号关系，不是严格同场；完整C2变换
+  `(Xt,Yt,Zt) -> (-Xt,-Yt,Zt)` 才是当前理想模型中的严格同场分支；
+- 两个C2等价姿态的Gamma数值差不是固定90°或固定180°；
+- 当前创新点限定为：对置双磁体相对单磁体恢复局部自旋灵敏度和六维局部可观测性，
+  但完全相同的理想对称磁体仍保留全局C2二分支；
+- 原Word保持字节不变并纳入Git，今后只作历史来源引用，不直接修改为“新结论版”。
