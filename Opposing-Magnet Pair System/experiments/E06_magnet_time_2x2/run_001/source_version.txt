@@ -1,0 +1,4 @@
+branch=recovery/windows-20260817
+git_commit=5af05f2c8977872a85041aad68b863053a17272e
+server_workspace=/home/sa/opposing-magnet-e06/Opposing-Magnet Pair System
+checkpoint_lock_sha256=98a7f47023c767f51e7cd997d5be139482a02f2595f5e864b914b37437c35229

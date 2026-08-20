@@ -1,0 +1,8 @@
+dataset_id=D05_sim_v1
+dataset_root=data/simulated/D05_sim_v1
+normalized_dataset_root_digest=d792c659f4087df110d262545274f399ce98a8c6a02af3a1f57b31aa9c370678
+episode_count=300
+test_episode_count=84
+test_target_count_per_checkpoint=21168
+single_magnet_amplitude_factor=0.16264356511107592
+data_authority=experiments/E05_minimal_data_freeze/run_001

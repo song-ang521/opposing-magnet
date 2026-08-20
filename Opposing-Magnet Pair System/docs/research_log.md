@@ -319,3 +319,30 @@
   `Gamma error < 90°` 判定物理分支等表述已废弃或降级；
 - 详细审查已并入 `experiments/E00_legacy_local_audit/notes.md`，未新增重复长文档；
 - 当前权威物理结论继续以E01/E02正式记录和科研总纲为准。
+
+### E06 checkpoint锁定与冻结测试完成
+
+- 研究者明确授权“锁定12个checkpoint，进行冻结测试”；
+- A/B/C/D×3个seed的12个validation选优checkpoint在test打开前锁定；
+- checkpoint锁SHA-256为
+  `98a7f47023c767f51e7cd997d5be139482a02f2595f5e864b914b37437c35229`；
+- 冻结测试在RTX 5090上一次性完成，12个checkpoint各评价一次，退出码0；
+- 12份prediction、12份episode指标、12条汇总和1008行episode清单齐全；
+- checkpoint、history、test artifact和result四组哈希全部通过，机器审计判定
+  `LOCKED_TEST_ARTIFACT_AUDIT=PASS`；
+- 完整归档回传Windows，SHA-256为
+  `09bfe93f9611b10f5a5188b0d680742e32f29ddca00728be3aafded4db50abad`。
+
+### E06 正式结果与科学收口
+
+- 四组episode等权C2姿态RMSE：A 100.394°、B 102.753°、C 105.196°、
+  D 101.142°；
+- 四个预注册姿态改善：C-A -4.782%、D-B +1.568%、B-A -2.349%、
+  D-C +3.854%；四者均未满足完整改善判据；
+- 预注册因素级判定：结构效应 `INCONCLUSIVE`，时间效应 `INCONCLUSIVE`；
+- 四个位置对比改善均为负；in-distribution与unseen均有高姿态误差；
+- E06状态记为 `COMPLETED` 而非 `FAILED`：流程完整，但主假设未获支持，且绝对
+  姿态精度不足；
+- 不允许把结果写成“对置结构/时间信息被证明无效”，也不允许写成“解决C2二义性”；
+- 完整结论和限制见 `experiments/E06_magnet_time_2x2/run_001/notes.md`；
+- 下一步唯一事项：不补跑E06，只预注册E07严格C2分支压力测试。

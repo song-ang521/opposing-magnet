@@ -1,0 +1,86 @@
+{
+  "pre_registered_contrasts": {
+    "structure_single_frame": {
+      "orientation_c2_rmse_deg": {
+        "relative_reduction": -0.047824027262320275,
+        "ci95_lower": -0.10939035843664714,
+        "ci95_upper": 0.01234516582509566,
+        "all_seed_directions_positive": false,
+        "supported": false
+      },
+      "position_rmse_mm": {
+        "relative_reduction": -0.2574671967148272,
+        "ci95_lower": -0.39316027051429847,
+        "ci95_upper": -0.1349072567571854,
+        "all_seed_directions_positive": false,
+        "supported": false
+      }
+    },
+    "structure_temporal": {
+      "orientation_c2_rmse_deg": {
+        "relative_reduction": 0.015677864383308857,
+        "ci95_lower": -0.03720867191488159,
+        "ci95_upper": 0.06773309662590203,
+        "all_seed_directions_positive": true,
+        "supported": false
+      },
+      "position_rmse_mm": {
+        "relative_reduction": -0.09844330051046087,
+        "ci95_lower": -0.24405164423417003,
+        "ci95_upper": 0.03988388849779859,
+        "all_seed_directions_positive": false,
+        "supported": false
+      }
+    },
+    "time_single_magnet": {
+      "orientation_c2_rmse_deg": {
+        "relative_reduction": -0.02348986790031104,
+        "ci95_lower": -0.07638353103319769,
+        "ci95_upper": 0.02656951903989249,
+        "all_seed_directions_positive": false,
+        "supported": false
+      },
+      "position_rmse_mm": {
+        "relative_reduction": -0.7032580781606542,
+        "ci95_lower": -0.9470427419730629,
+        "ci95_upper": -0.4578413146249344,
+        "all_seed_directions_positive": false,
+        "supported": false
+      }
+    },
+    "time_opposing_pair": {
+      "orientation_c2_rmse_deg": {
+        "relative_reduction": 0.03853728646988919,
+        "ci95_lower": -0.01086157977322474,
+        "ci95_upper": 0.08962182116963467,
+        "all_seed_directions_positive": true,
+        "supported": false
+      },
+      "position_rmse_mm": {
+        "relative_reduction": -0.4878578382670845,
+        "ci95_lower": -0.6141884226199078,
+        "ci95_upper": -0.3490490300351833,
+        "all_seed_directions_positive": false,
+        "supported": false
+      }
+    }
+  },
+  "interaction_auxiliary": {
+    "orientation_c2_rmse_deg": {
+      "difference_in_differences": 6.4122077624003095,
+      "ci95_lower": 0.6789206290055836,
+      "ci95_upper": 12.4219207217769,
+      "positive_means_temporal_context_helps_pair_more": true
+    },
+    "position_rmse_mm": {
+      "difference_in_differences": 0.4789008228551774,
+      "ci95_lower": -1.0768462113444768,
+      "ci95_upper": 2.302919038668984,
+      "positive_means_temporal_context_helps_pair_more": true
+    }
+  },
+  "factor_verdicts": {
+    "structure": "INCONCLUSIVE",
+    "time": "INCONCLUSIVE"
+  }
+}

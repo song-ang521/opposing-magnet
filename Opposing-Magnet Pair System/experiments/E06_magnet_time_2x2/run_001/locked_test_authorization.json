@@ -1,0 +1,16 @@
+{
+  "experiment_id": "E06",
+  "run_id": "run_001",
+  "authorized": true,
+  "authorized_by": "researcher",
+  "authorization_source": "Codex task message: 不用有我决定，锁定12个checkpoint，进行冻结测试",
+  "authorized_on": "2026-08-20",
+  "scope": "one frozen-test evaluation for all 12 validation-selected checkpoints",
+  "config_sha256": "07056443bf891290c1a1ad67c44ba5065cf750e27337371eb893116cd74c09e1",
+  "pre_run_audit_sha256": "7402671ed3f0b74a878fe2dbf6b73f5c7218c2ee16a2a88fd38f5890aea24c4f",
+  "checkpoint_lock_sha256": "98a7f47023c767f51e7cd997d5be139482a02f2595f5e864b914b37437c35229",
+  "checkpoint_count": 12,
+  "test_runs_per_checkpoint": 1,
+  "model_or_checkpoint_reselection_allowed": false,
+  "post_result_metric_change_allowed": false
+}
