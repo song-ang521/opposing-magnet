@@ -1,0 +1,12 @@
+dataset_id,episode_id,group_id,split,evaluation_subset,family,seed
+D05_sim_v1,smoke_ep000,smoke_g000,train,train,static,2026081851000
+D05_sim_v1,smoke_ep001,smoke_g001,validation,validation,x_translation,2026081852001
+D05_sim_v1,smoke_ep002,smoke_g002,test,in_distribution,y_translation,2026081853002
+D05_sim_v1,smoke_ep003,smoke_g003,train,train,z_translation,2026081851003
+D05_sim_v1,smoke_ep004,smoke_g004,validation,validation,alpha_rotation,2026081852004
+D05_sim_v1,smoke_ep005,smoke_g005,test,in_distribution,beta_rotation,2026081853005
+D05_sim_v1,smoke_ep006,smoke_g006,train,train,gamma_rotation,2026081851006
+D05_sim_v1,smoke_ep007,smoke_g007,validation,validation,multi_axis_rotation,2026081852007
+D05_sim_v1,smoke_ep008,smoke_g008,test,in_distribution,decoupled_random_walk,2026081853008
+D05_sim_v1,smoke_ep009,smoke_g009,test,unseen,unseen_lissajous_6d,2026081853009
+D05_sim_v1,smoke_ep010,smoke_g010,test,unseen,unseen_piecewise_mixed,2026081853010

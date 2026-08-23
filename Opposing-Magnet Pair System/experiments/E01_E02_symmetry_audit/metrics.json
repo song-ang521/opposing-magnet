@@ -1,0 +1,89 @@
+{
+  "experiment_ids": [
+    "E01",
+    "E02"
+  ],
+  "generated_at_utc": "2026-08-18T02:07:48.203092+00:00",
+  "environment": {
+    "python": "3.12.7",
+    "numpy": "1.26.4",
+    "platform": "Windows-11-10.0.26200-SP0"
+  },
+  "provenance": {
+    "config_path": "experiments\\E01_E02_symmetry_audit\\config.yaml",
+    "config_sha256": "2d8b51989cccc52a848f14b6bc878845257249c3527b9010ae26ece07c181118",
+    "script_path": "C:\\Users\\songangwork.DESKTOP-E7SDGCJ\\Desktop\\Opposing-Magnet\\Opposing-Magnet Pair System\\symmetry_audit.py",
+    "script_sha256": "4ae74ab7b9a2987e8fafbd124058798d4b6325c43e7ce3b00497d578046c5e24",
+    "forward_model_path": "C:\\Users\\songangwork.DESKTOP-E7SDGCJ\\Desktop\\Opposing-Magnet\\Opposing-Magnet Pair System\\magnet_model.py",
+    "forward_model_sha256": "a2174bb86d8e32a745c73431496f778a609fa0ab5fbd9a9a00a447646fe79d0e",
+    "sensor_layout_source": "lstm_data_generation.py"
+  },
+  "sample_counts": {
+    "gamma_scan_poses": 64,
+    "gamma_scan_deltas": 361,
+    "c2_monte_carlo_poses": 5000
+  },
+  "e01_gamma_scan": {
+    "delta_90_deg": {
+      "same_median": 1.4710195986600656,
+      "same_p95": 2.153140305706807,
+      "same_max": 2.3503667790627016,
+      "opposite_median": 1.4214095592665172,
+      "opposite_p95": 2.2038865220470907,
+      "opposite_max": 2.551864468910032
+    },
+    "delta_180_deg": {
+      "same_median": 2.0,
+      "same_p95": 2.0000000000000004,
+      "same_max": 2.0000000000000036,
+      "opposite_median": 3.152532372422968e-17,
+      "opposite_p95": 3.1861469263276818e-15,
+      "opposite_max": 1.2638112170703537e-14
+    }
+  },
+  "e02_c2_audit": {
+    "field_norm_tesla": {
+      "mean": 9.183553350513551e-05,
+      "median": 4.95676097631262e-05,
+      "p95": 0.00031850121152578707,
+      "max": 0.0006074475734401653
+    },
+    "gamma_plus_180_same_residual": {
+      "mean": 2.0,
+      "median": 2.0,
+      "p95": 2.000000000000001,
+      "max": 2.000000000000007
+    },
+    "gamma_plus_180_opposite_residual": {
+      "mean": 9.186012393993958e-16,
+      "median": 0.0,
+      "p95": 3.852585890134807e-15,
+      "max": 1.469996998949188e-14
+    },
+    "c2_same_residual": {
+      "mean": 2.0464795771726856e-15,
+      "median": 1.7352445912648676e-15,
+      "p95": 4.430332371524162e-15,
+      "max": 1.494574312320375e-14
+    },
+    "c2_frame_map_frobenius_error": {
+      "mean": 6.878069194445316e-16,
+      "median": 6.068161102974995e-16,
+      "p95": 1.394321327272912e-15,
+      "max": 2.764591963539227e-15
+    },
+    "c2_gamma_circular_delta_deg": {
+      "mean": 89.13332935112926,
+      "median": 87.7919222655637,
+      "p95": 170.85881487143135,
+      "max": 179.97424559615376,
+      "min": 0.050107007219367006
+    }
+  },
+  "checks": {
+    "gamma_plus_180_is_opposite_field": true,
+    "full_c2_is_same_field": true,
+    "c2_parameter_map_matches_frame_definition": true
+  },
+  "overall_status": "PASS"
+}

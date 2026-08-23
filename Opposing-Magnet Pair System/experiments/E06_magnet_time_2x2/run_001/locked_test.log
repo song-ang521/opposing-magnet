@@ -1,0 +1,9 @@
+E06 locked test started at 2026-08-20T18:14:30+08:00
+host=413ubuntu
+git_head=5af05f2c8977872a85041aad68b863053a17272e
+git_branch=recovery/windows-20260817
+LOCKED_TEST_WRAPPER_CHECKS={"authorized": true, "checkpoint_count": true, "checkpoint_lock": true, "config": true, "experiment": true, "pre_run": true, "test_absent_before_start": true}
+0, NVIDIA GeForce RTX 5090, 32607 MiB, 4 MiB, 0 %, 47
+1, Quadro RTX 5000, 16384 MiB, 4 MiB, 0 %, 29
+E06 locked test评价完成；请先审计机器可读主指标，再查看辅助图。
+E06 locked test completed at 2026-08-20T18:15:51+08:00

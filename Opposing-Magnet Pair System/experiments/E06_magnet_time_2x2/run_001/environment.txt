@@ -1,0 +1,11 @@
+hostname=413ubuntu
+user=sa
+gpu=NVIDIA GeForce RTX 5090
+cuda_visible_devices=0
+python=/home/sa/Opposing-Magnet Pair System/venv/bin/python
+pytorch=2.11.0+cu128
+numpy=1.26.4
+matplotlib=3.9.4
+pythonpath=/home/sa/e06_deps
+formal_train_exit_code=0
+locked_test_exit_code=0

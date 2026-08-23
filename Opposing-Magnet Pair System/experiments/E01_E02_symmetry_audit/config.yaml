@@ -1,0 +1,33 @@
+{
+  "experiment_ids": ["E01", "E02"],
+  "seed": 20260818,
+  "magnet": {
+    "radius_m": 0.005,
+    "height_m": 0.01,
+    "magnetization_a_per_m": 950000.0,
+    "relative_permeability": 1.0997785406,
+    "relationship": "identical magnitude, opposing moments"
+  },
+  "sensor_layout": {
+    "source": "lstm_data_generation.py",
+    "count": 25,
+    "axes_per_sensor": 3,
+    "unit": "m"
+  },
+  "workspace": {
+    "x_m": [-0.06, 0.06],
+    "y_m": [-0.06, 0.06],
+    "z_m": [0.05, 0.15],
+    "alpha_deg": [0.0, 360.0],
+    "beta_deg": [10.0, 170.0],
+    "gamma_deg": [0.0, 360.0]
+  },
+  "gamma_scan_pose_count": 64,
+  "gamma_step_deg": 1.0,
+  "monte_carlo_samples": 5000,
+  "thresholds": {
+    "gamma180_opposite_max": 1e-10,
+    "c2_same_max": 1e-10,
+    "frame_map_max": 1e-10
+  }
+}

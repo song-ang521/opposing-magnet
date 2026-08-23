@@ -1,0 +1,80 @@
+{
+  "npz_arrays": {
+    "frame_index": {
+      "shape": [
+        256
+      ],
+      "dtype": "int32",
+      "unit": "index"
+    },
+    "timestamp_s": {
+      "shape": [
+        256
+      ],
+      "dtype": "float64",
+      "unit": "s"
+    },
+    "position_m": {
+      "shape": [
+        256,
+        3
+      ],
+      "dtype": "float64",
+      "unit": "m"
+    },
+    "angles_deg": {
+      "shape": [
+        256,
+        3
+      ],
+      "dtype": "float64",
+      "unit": "deg"
+    },
+    "rotation_matrix": {
+      "shape": [
+        256,
+        3,
+        3
+      ],
+      "dtype": "float64",
+      "unit": "dimensionless"
+    },
+    "rotation_matrix_c2": {
+      "shape": [
+        256,
+        3,
+        3
+      ],
+      "dtype": "float64",
+      "unit": "dimensionless"
+    },
+    "B_single_T": {
+      "shape": [
+        256,
+        25,
+        3
+      ],
+      "dtype": "float64",
+      "unit": "T"
+    },
+    "B_pair_T": {
+      "shape": [
+        256,
+        25,
+        3
+      ],
+      "dtype": "float64",
+      "unit": "T"
+    },
+    "sensor_positions_m": {
+      "shape": [
+        25,
+        3
+      ],
+      "dtype": "float64",
+      "unit": "m"
+    }
+  },
+  "orientation_label_authority": "rotation_matrix",
+  "angles_are_display_and_forward_input_only": true
+}

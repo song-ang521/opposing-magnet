@@ -1,0 +1,231 @@
+{
+  "experiment_id": "E05",
+  "run_id": "run_001",
+  "dataset_id": "D05_sim_v1",
+  "status": "PRE_REGISTERED",
+  "protocol": {
+    "path": "docs/experiment_protocol.md",
+    "version": "v1.2",
+    "preregistered_on": "2026-08-18"
+  },
+  "execution": {
+    "formal_requires_explicit_flag": true,
+    "generation_entry_planned": "e05_generate_dataset.py",
+    "audit_entry_planned": "e05_audit_dataset.py",
+    "episode_loader_planned": "e05_episode_dataset.py",
+    "formal_generation_authorized": false,
+    "runs_model_training": false
+  },
+  "source": {
+    "git_head_at_preregistration": "2869427d0333ff623742a4d5eb4be079de093d05",
+    "forward_model_path": "magnet_model.py",
+    "forward_model_sha256": "a2174bb86d8e32a745c73431496f778a609fa0ab5fbd9a9a00a447646fe79d0e",
+    "sensor_layout_source": "lstm_data_generation.py",
+    "sensor_layout_source_sha256": "60804a11aa4c1ca98481622a346e1e16348285618ca8e6a5cc61a55bc775e6a1",
+    "symmetry_reference_path": "symmetry_audit.py",
+    "symmetry_reference_sha256": "4ae74ab7b9a2987e8fafbd124058798d4b6325c43e7ce3b00497d578046c5e24",
+    "single_pair_reference_path": "e04_global_ambiguity.py",
+    "single_pair_reference_sha256": "bdf8dd064210c3e03763f0d40f4e93b033ad8144a76a74832e8698bbc34f8f01",
+    "legacy_generator_reference_path": "lstm_data_generation.py",
+    "legacy_loader_reference_path": "data_loader.py",
+    "legacy_loader_sha256": "25bc98b37b7c01e374a9b6418d66dcca88c87e76f821f2dafea40f18f454e555"
+  },
+  "seeds": {
+    "split_manifest": 2026081850,
+    "train_namespace": 2026081851,
+    "validation_namespace": 2026081852,
+    "test_namespace": 2026081853,
+    "physics_audit": 2026081854,
+    "python_process_hash_allowed": false,
+    "require_disjoint_episode_seeds": true
+  },
+  "physics": {
+    "model": "ideal magnetic dipole",
+    "noise_model": "none",
+    "gain_error": false,
+    "bias_field": false,
+    "saturation": false,
+    "real_noise_claim_allowed": false,
+    "float_dtype": "float64",
+    "field_unit": "T",
+    "position_unit": "m",
+    "angle_input_unit": "deg"
+  },
+  "sensor_layout": {
+    "count": 25,
+    "axes_per_sensor": 3,
+    "signed_components": true,
+    "component_order": ["Bx", "By", "Bz"],
+    "observation_shape": [25, 3],
+    "flattened_observation_dimension": 75,
+    "cnn_mapping": "[T,25,3] -> [T,5,5,3] -> [T,3,5,5]"
+  },
+  "magnet": {
+    "radius_m": 0.005,
+    "height_m": 0.01,
+    "magnetization_a_per_m": 950000.0,
+    "relative_permeability": 1.0997785406
+  },
+  "single_magnet": {
+    "position": "pose center",
+    "moment": "+Yt(alpha,beta)",
+    "known_equivalence": "continuous gamma rotation"
+  },
+  "opposing_pair": {
+    "center_separation_m": 0.01,
+    "moments": ["-Yt", "+Yt"],
+    "known_equivalence": "C2",
+    "c2_matrix_right_action": [[-1,0,0],[0,-1,0],[0,0,1]]
+  },
+  "workspace": {
+    "x_m": [-0.06, 0.06],
+    "y_m": [-0.06, 0.06],
+    "z_m": [0.05, 0.15],
+    "alpha_deg": [0.0, 360.0],
+    "beta_deg": [10.0, 170.0],
+    "gamma_deg": [0.0, 360.0],
+    "periodic_angles": ["alpha_deg", "gamma_deg"]
+  },
+  "episode": {
+    "frames": 256,
+    "dt_s": 0.01,
+    "statistical_unit": "episode",
+    "conditions_stored_together": ["single", "opposing_pair"],
+    "shared_pose_across_conditions": true,
+    "fixed_start_pose_allowed": false,
+    "time_or_identity_as_model_feature": false
+  },
+  "families": {
+    "core": [
+      "static",
+      "x_translation",
+      "y_translation",
+      "z_translation",
+      "alpha_rotation",
+      "beta_rotation",
+      "gamma_rotation",
+      "multi_axis_rotation",
+      "decoupled_random_walk"
+    ],
+    "test_only_unseen": [
+      "unseen_lissajous_6d",
+      "unseen_piecewise_mixed"
+    ],
+    "single_axis_inactive_dof_tolerance": 1e-10,
+    "static_change_tolerance": 1e-12,
+    "minimum_translation_range_m": 0.005,
+    "minimum_rotation_range_deg": 10.0,
+    "random_walk_innovation_max_abs_correlation": 0.15
+  },
+  "split_counts": {
+    "train": {
+      "core_episodes_per_family": 18,
+      "episode_count": 162,
+      "frame_count": 41472
+    },
+    "validation": {
+      "core_episodes_per_family": 6,
+      "episode_count": 54,
+      "frame_count": 13824
+    },
+    "test_in_distribution": {
+      "core_episodes_per_family": 6,
+      "episode_count": 54,
+      "frame_count": 13824
+    },
+    "test_unseen": {
+      "episodes_per_family": 15,
+      "episode_count": 30,
+      "frame_count": 7680
+    },
+    "total_episode_count": 300,
+    "total_frame_count": 76800
+  },
+  "schema": {
+    "npz_arrays": {
+      "frame_index": {"shape": [256], "dtype": "int32", "unit": "index"},
+      "timestamp_s": {"shape": [256], "dtype": "float64", "unit": "s"},
+      "position_m": {"shape": [256,3], "dtype": "float64", "unit": "m"},
+      "angles_deg": {"shape": [256,3], "dtype": "float64", "unit": "deg"},
+      "rotation_matrix": {"shape": [256,3,3], "dtype": "float64", "unit": "dimensionless"},
+      "rotation_matrix_c2": {"shape": [256,3,3], "dtype": "float64", "unit": "dimensionless"},
+      "B_single_T": {"shape": [256,25,3], "dtype": "float64", "unit": "T"},
+      "B_pair_T": {"shape": [256,25,3], "dtype": "float64", "unit": "T"},
+      "sensor_positions_m": {"shape": [25,3], "dtype": "float64", "unit": "m"}
+    },
+    "orientation_label_authority": "rotation_matrix",
+    "angles_are_display_and_forward_input_only": true
+  },
+  "storage": {
+    "dataset_root": "data/simulated/D05_sim_v1",
+    "audit_output_root": "experiments/E05_minimal_data_freeze/run_001",
+    "file_stem": "D05_sim_v1__<split>__<family>__ep####",
+    "npz_compressed": true,
+    "json_sidecar_required": true,
+    "overwrite_allowed": false,
+    "large_data_committed_to_git": false
+  },
+  "manifest": {
+    "required_files": [
+      "manifest.csv",
+      "splits.csv",
+      "schema.json",
+      "dataset_card.md",
+      "hashes.sha256",
+      "derived_constants.json",
+      "audit_metrics.json",
+      "failures.csv",
+      "environment.txt",
+      "source_version.txt",
+      "run.log",
+      "notes.md"
+    ],
+    "hash_algorithm": "sha256",
+    "root_digest_definition": "sha256(sorted relative_path + two_spaces + file_sha256 + newline)",
+    "hash_match_fraction_required": 1.0
+  },
+  "loader": {
+    "split_source": "splits.csv",
+    "sequence_lengths_to_audit": [1,5,20],
+    "window_definition": "within one episode only; target is final frame",
+    "expected_windows_per_episode": "frames - sequence_length + 1",
+    "cross_episode_windows_allowed": 0,
+    "default_model_features": ["selected_condition_magnetic_field"],
+    "default_targets": ["position_m", "rotation_matrix"]
+  },
+  "amplitude_matching": {
+    "stored_in_raw_npz": false,
+    "factor": "median_train_norm_pair / median_train_norm_single",
+    "train_frames_only": true,
+    "apply_to": "single condition for a derived E06 view",
+    "pose_dependent_scaling_allowed": false,
+    "validation_or_test_contribution_frames_required": 0
+  },
+  "audit": {
+    "all_frames_forward_recomputed": true,
+    "forward_relative_residual_max": 1e-12,
+    "rotation_orthogonality_max": 1e-10,
+    "rotation_determinant_error_max": 1e-10,
+    "angle_reconstruction_frobenius_max": 1e-10,
+    "c2_rotation_frobenius_max": 1e-10,
+    "nonfinite_count_required": 0,
+    "workspace_violation_count_required": 0,
+    "split_group_overlap_count_required": 0,
+    "split_seed_overlap_count_required": 0,
+    "sensor_mapping_sentinel_pass_fraction": 1.0,
+    "physics_control_sample_count": 256,
+    "physics_control_residual_max": 1e-10,
+    "gamma180_same_field_distance_min": 1.0
+  },
+  "smoke": {
+    "episodes_per_family": 1,
+    "frames_per_episode": 32,
+    "scientific_or_dataset_freeze_conclusion_allowed": false,
+    "verdict": "SMOKE_ONLY_NO_DATASET_FREEZE_CONCLUSION"
+  },
+  "verdicts": [
+    "DATASET_FREEZE_PASS",
+    "DATASET_FREEZE_FAIL",
+    "INCONCLUSIVE"
+  ]
+}

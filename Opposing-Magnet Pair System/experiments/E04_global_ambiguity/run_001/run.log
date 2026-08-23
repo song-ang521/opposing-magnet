@@ -1,0 +1,290 @@
+单磁体自然参考库：4096/32768
+单磁体自然参考库：8192/32768
+单磁体自然参考库：12288/32768
+单磁体自然参考库：16384/32768
+单磁体自然参考库：20480/32768
+单磁体自然参考库：24576/32768
+单磁体自然参考库：28672/32768
+单磁体自然参考库：32768/32768
+对置磁体自然参考库：4096/32768
+对置磁体自然参考库：8192/32768
+对置磁体自然参考库：12288/32768
+对置磁体自然参考库：16384/32768
+对置磁体自然参考库：20480/32768
+对置磁体自然参考库：24576/32768
+对置磁体自然参考库：28672/32768
+对置磁体自然参考库：32768/32768
+单磁体自然查询集：1024/8192
+单磁体自然查询集：2048/8192
+单磁体自然查询集：3072/8192
+单磁体自然查询集：4096/8192
+单磁体自然查询集：5120/8192
+单磁体自然查询集：6144/8192
+单磁体自然查询集：7168/8192
+单磁体自然查询集：8192/8192
+对置磁体自然查询集：1024/8192
+对置磁体自然查询集：2048/8192
+对置磁体自然查询集：3072/8192
+对置磁体自然查询集：4096/8192
+对置磁体自然查询集：5120/8192
+对置磁体自然查询集：6144/8192
+对置磁体自然查询集：7168/8192
+对置磁体自然查询集：8192/8192
+single 候选复核：1/128，d_plus=7.130e-11
+single 候选复核：2/128，d_plus=5.933e-11
+single 候选复核：3/128，d_plus=2.613e-07
+single 候选复核：4/128，d_plus=4.796e-12
+single 候选复核：5/128，d_plus=3.834e-10
+single 候选复核：6/128，d_plus=2.788e-11
+single 候选复核：7/128，d_plus=5.953e-11
+single 候选复核：8/128，d_plus=5.785e-11
+single 候选复核：9/128，d_plus=9.325e-11
+single 候选复核：10/128，d_plus=5.150e-11
+single 候选复核：11/128，d_plus=3.180e-11
+single 候选复核：12/128，d_plus=1.048e-10
+single 候选复核：13/128，d_plus=3.233e-11
+single 候选复核：14/128，d_plus=3.527e-11
+single 候选复核：15/128，d_plus=4.575e-08
+single 候选复核：16/128，d_plus=1.674e-10
+single 候选复核：17/128，d_plus=4.240e-11
+single 候选复核：18/128，d_plus=1.267e-10
+single 候选复核：19/128，d_plus=4.834e-10
+single 候选复核：20/128，d_plus=4.479e-11
+single 候选复核：21/128，d_plus=1.683e-10
+single 候选复核：22/128，d_plus=2.680e-07
+single 候选复核：23/128，d_plus=5.789e-12
+single 候选复核：24/128，d_plus=1.442e-10
+single 候选复核：25/128，d_plus=1.475e-10
+single 候选复核：26/128，d_plus=6.964e-11
+single 候选复核：27/128，d_plus=1.734e-12
+single 候选复核：28/128，d_plus=1.680e-11
+single 候选复核：29/128，d_plus=6.160e-10
+single 候选复核：30/128，d_plus=5.959e-12
+single 候选复核：31/128，d_plus=5.738e-12
+single 候选复核：32/128，d_plus=2.152e-12
+single 候选复核：33/128，d_plus=5.660e-12
+single 候选复核：34/128，d_plus=1.129e-10
+single 候选复核：35/128，d_plus=8.490e-10
+single 候选复核：36/128，d_plus=4.596e-10
+single 候选复核：37/128，d_plus=2.888e-06
+single 候选复核：38/128，d_plus=2.596e-10
+single 候选复核：39/128，d_plus=7.532e-12
+single 候选复核：40/128，d_plus=6.698e-12
+single 候选复核：41/128，d_plus=1.990e-11
+single 候选复核：42/128，d_plus=8.481e-11
+single 候选复核：43/128，d_plus=1.188e-09
+single 候选复核：44/128，d_plus=1.674e-11
+single 候选复核：45/128，d_plus=2.380e-10
+single 候选复核：46/128，d_plus=2.403e-09
+single 候选复核：47/128，d_plus=1.351e-10
+single 候选复核：48/128，d_plus=2.253e-11
+single 候选复核：49/128，d_plus=2.470e-11
+single 候选复核：50/128，d_plus=3.771e-12
+single 候选复核：51/128，d_plus=1.098e-10
+single 候选复核：52/128，d_plus=3.526e-11
+single 候选复核：53/128，d_plus=9.192e-11
+single 候选复核：54/128，d_plus=4.182e-10
+single 候选复核：55/128，d_plus=1.046e-10
+single 候选复核：56/128，d_plus=6.579e-10
+single 候选复核：57/128，d_plus=4.050e-06
+single 候选复核：58/128，d_plus=7.230e-11
+single 候选复核：59/128，d_plus=2.005e-11
+single 候选复核：60/128，d_plus=4.019e-11
+single 候选复核：61/128，d_plus=7.001e-11
+single 候选复核：62/128，d_plus=6.756e-11
+single 候选复核：63/128，d_plus=7.987e-10
+single 候选复核：64/128，d_plus=4.342e-11
+single 候选复核：65/128，d_plus=1.140e-10
+single 候选复核：66/128，d_plus=2.373e-11
+single 候选复核：67/128，d_plus=8.190e-10
+single 候选复核：68/128，d_plus=1.138e-10
+single 候选复核：69/128，d_plus=3.058e-12
+single 候选复核：70/128，d_plus=5.529e-11
+single 候选复核：71/128，d_plus=6.401e-12
+single 候选复核：72/128，d_plus=5.410e-08
+single 候选复核：73/128，d_plus=2.408e-11
+single 候选复核：74/128，d_plus=3.415e-07
+single 候选复核：75/128，d_plus=9.576e-11
+single 候选复核：76/128，d_plus=6.759e-11
+single 候选复核：77/128，d_plus=3.402e-12
+single 候选复核：78/128，d_plus=1.377e-10
+single 候选复核：79/128，d_plus=5.815e-11
+single 候选复核：80/128，d_plus=3.407e-09
+single 候选复核：81/128，d_plus=1.064e-11
+single 候选复核：82/128，d_plus=2.809e-11
+single 候选复核：83/128，d_plus=5.530e-11
+single 候选复核：84/128，d_plus=7.064e-11
+single 候选复核：85/128，d_plus=2.013e-11
+single 候选复核：86/128，d_plus=7.764e-07
+single 候选复核：87/128，d_plus=1.992e-10
+single 候选复核：88/128，d_plus=3.051e-10
+single 候选复核：89/128，d_plus=4.486e-10
+single 候选复核：90/128，d_plus=3.102e-12
+single 候选复核：91/128，d_plus=3.252e-02
+single 候选复核：92/128，d_plus=2.647e-11
+single 候选复核：93/128，d_plus=1.040e-11
+single 候选复核：94/128，d_plus=1.394e-05
+single 候选复核：95/128，d_plus=4.619e-12
+single 候选复核：96/128，d_plus=1.128e-10
+single 候选复核：97/128，d_plus=9.284e-11
+single 候选复核：98/128，d_plus=3.492e-10
+single 候选复核：99/128，d_plus=1.393e-10
+single 候选复核：100/128，d_plus=3.668e-10
+single 候选复核：101/128，d_plus=1.692e-11
+single 候选复核：102/128，d_plus=1.487e-10
+single 候选复核：103/128，d_plus=1.070e-10
+single 候选复核：104/128，d_plus=1.165e-10
+single 候选复核：105/128，d_plus=4.422e-10
+single 候选复核：106/128，d_plus=1.255e-10
+single 候选复核：107/128，d_plus=2.513e-11
+single 候选复核：108/128，d_plus=1.948e-10
+single 候选复核：109/128，d_plus=2.047e-11
+single 候选复核：110/128，d_plus=6.801e-11
+single 候选复核：111/128，d_plus=1.959e-11
+single 候选复核：112/128，d_plus=1.843e-10
+single 候选复核：113/128，d_plus=1.093e-09
+single 候选复核：114/128，d_plus=4.596e-10
+single 候选复核：115/128，d_plus=6.842e-11
+single 候选复核：116/128，d_plus=3.029e-11
+single 候选复核：117/128，d_plus=9.744e-12
+single 候选复核：118/128，d_plus=6.136e-11
+single 候选复核：119/128，d_plus=3.560e-11
+single 候选复核：120/128，d_plus=1.452e-09
+single 候选复核：121/128，d_plus=2.208e-11
+single 候选复核：122/128，d_plus=3.782e-11
+single 候选复核：123/128，d_plus=4.946e-10
+single 候选复核：124/128，d_plus=6.702e-10
+single 候选复核：125/128，d_plus=1.966e-11
+single 候选复核：126/128，d_plus=1.136e-11
+single 候选复核：127/128，d_plus=3.875e-11
+single 候选复核：128/128，d_plus=5.433e-10
+pair 候选复核：1/128，d_plus=8.928e-04
+pair 候选复核：2/128，d_plus=1.848e-03
+pair 候选复核：3/128，d_plus=1.532e-03
+pair 候选复核：4/128，d_plus=4.830e-15
+pair 候选复核：5/128，d_plus=1.931e-03
+pair 候选复核：6/128，d_plus=9.693e-15
+pair 候选复核：7/128，d_plus=2.455e-02
+pair 候选复核：8/128，d_plus=9.482e-14
+pair 候选复核：9/128，d_plus=7.274e-15
+pair 候选复核：10/128，d_plus=1.224e-03
+pair 候选复核：11/128，d_plus=1.324e-03
+pair 候选复核：12/128，d_plus=1.968e-03
+pair 候选复核：13/128，d_plus=3.315e-15
+pair 候选复核：14/128，d_plus=8.851e-04
+pair 候选复核：15/128，d_plus=1.718e-03
+pair 候选复核：16/128，d_plus=2.003e-03
+pair 候选复核：17/128，d_plus=8.910e-03
+pair 候选复核：18/128，d_plus=1.507e-13
+pair 候选复核：19/128，d_plus=1.062e-03
+pair 候选复核：20/128，d_plus=1.403e-03
+pair 候选复核：21/128，d_plus=4.469e-15
+pair 候选复核：22/128，d_plus=9.725e-04
+pair 候选复核：23/128，d_plus=3.584e-02
+pair 候选复核：24/128，d_plus=5.458e-14
+pair 候选复核：25/128，d_plus=4.799e-15
+pair 候选复核：26/128，d_plus=1.575e-13
+pair 候选复核：27/128，d_plus=3.952e-03
+pair 候选复核：28/128，d_plus=7.117e-15
+pair 候选复核：29/128，d_plus=4.258e-14
+pair 候选复核：30/128，d_plus=1.494e-02
+pair 候选复核：31/128，d_plus=7.820e-15
+pair 候选复核：32/128，d_plus=8.321e-04
+pair 候选复核：33/128，d_plus=1.241e-14
+pair 候选复核：34/128，d_plus=1.189e-03
+pair 候选复核：35/128，d_plus=9.703e-04
+pair 候选复核：36/128，d_plus=8.040e-04
+pair 候选复核：37/128，d_plus=2.020e-03
+pair 候选复核：38/128，d_plus=5.349e-15
+pair 候选复核：39/128，d_plus=7.913e-15
+pair 候选复核：40/128，d_plus=2.310e-03
+pair 候选复核：41/128，d_plus=1.470e-03
+pair 候选复核：42/128，d_plus=9.180e-15
+pair 候选复核：43/128，d_plus=1.702e-03
+pair 候选复核：44/128，d_plus=7.971e-15
+pair 候选复核：45/128，d_plus=1.891e-02
+pair 候选复核：46/128，d_plus=7.697e-04
+pair 候选复核：47/128，d_plus=6.765e-15
+pair 候选复核：48/128，d_plus=4.999e-03
+pair 候选复核：49/128，d_plus=5.596e-15
+pair 候选复核：50/128，d_plus=4.966e-15
+pair 候选复核：51/128，d_plus=5.384e-15
+pair 候选复核：52/128，d_plus=1.649e-03
+pair 候选复核：53/128，d_plus=6.656e-04
+pair 候选复核：54/128，d_plus=4.768e-15
+pair 候选复核：55/128，d_plus=2.158e-03
+pair 候选复核：56/128，d_plus=7.881e-04
+pair 候选复核：57/128，d_plus=1.171e-03
+pair 候选复核：58/128，d_plus=9.077e-04
+pair 候选复核：59/128，d_plus=5.094e-15
+pair 候选复核：60/128，d_plus=1.922e-14
+pair 候选复核：61/128，d_plus=1.225e-03
+pair 候选复核：62/128，d_plus=4.067e-15
+pair 候选复核：63/128，d_plus=4.589e-14
+pair 候选复核：64/128，d_plus=1.201e-12
+pair 候选复核：65/128，d_plus=9.515e-04
+pair 候选复核：66/128，d_plus=1.248e-14
+pair 候选复核：67/128，d_plus=4.409e-03
+pair 候选复核：68/128，d_plus=4.994e-15
+pair 候选复核：69/128，d_plus=6.502e-15
+pair 候选复核：70/128，d_plus=4.027e-15
+pair 候选复核：71/128，d_plus=1.740e-13
+pair 候选复核：72/128，d_plus=1.028e-03
+pair 候选复核：73/128，d_plus=2.899e-02
+pair 候选复核：74/128，d_plus=6.802e-03
+pair 候选复核：75/128，d_plus=2.964e-13
+pair 候选复核：76/128，d_plus=5.458e-02
+pair 候选复核：77/128，d_plus=1.841e-03
+pair 候选复核：78/128，d_plus=6.771e-15
+pair 候选复核：79/128，d_plus=4.230e-15
+pair 候选复核：80/128，d_plus=3.257e-02
+pair 候选复核：81/128，d_plus=3.764e-15
+pair 候选复核：82/128，d_plus=4.114e-15
+pair 候选复核：83/128，d_plus=1.149e-03
+pair 候选复核：84/128，d_plus=1.512e-03
+pair 候选复核：85/128，d_plus=1.371e-12
+pair 候选复核：86/128，d_plus=5.379e-15
+pair 候选复核：87/128，d_plus=3.879e-02
+pair 候选复核：88/128，d_plus=3.852e-02
+pair 候选复核：89/128，d_plus=5.154e-15
+pair 候选复核：90/128，d_plus=1.524e-03
+pair 候选复核：91/128，d_plus=9.944e-04
+pair 候选复核：92/128，d_plus=6.503e-03
+pair 候选复核：93/128，d_plus=9.429e-04
+pair 候选复核：94/128，d_plus=3.278e-15
+pair 候选复核：95/128，d_plus=1.201e-03
+pair 候选复核：96/128，d_plus=9.737e-04
+pair 候选复核：97/128，d_plus=1.605e-13
+pair 候选复核：98/128，d_plus=4.108e-15
+pair 候选复核：99/128，d_plus=8.179e-14
+pair 候选复核：100/128，d_plus=5.787e-04
+pair 候选复核：101/128，d_plus=7.243e-02
+pair 候选复核：102/128，d_plus=1.883e-03
+pair 候选复核：103/128，d_plus=5.197e-15
+pair 候选复核：104/128，d_plus=1.350e-03
+pair 候选复核：105/128，d_plus=2.079e-02
+pair 候选复核：106/128，d_plus=1.871e-02
+pair 候选复核：107/128，d_plus=3.340e-15
+pair 候选复核：108/128，d_plus=4.596e-13
+pair 候选复核：109/128，d_plus=2.349e-03
+pair 候选复核：110/128，d_plus=7.860e-14
+pair 候选复核：111/128，d_plus=5.232e-15
+pair 候选复核：112/128，d_plus=4.034e-15
+pair 候选复核：113/128，d_plus=1.365e-03
+pair 候选复核：114/128，d_plus=1.604e-03
+pair 候选复核：115/128，d_plus=1.741e-03
+pair 候选复核：116/128，d_plus=6.454e-15
+pair 候选复核：117/128，d_plus=5.503e-15
+pair 候选复核：118/128，d_plus=4.504e-02
+pair 候选复核：119/128，d_plus=1.761e-12
+pair 候选复核：120/128，d_plus=5.030e-02
+pair 候选复核：121/128，d_plus=3.695e-13
+pair 候选复核：122/128，d_plus=1.807e-14
+pair 候选复核：123/128，d_plus=5.656e-04
+pair 候选复核：124/128，d_plus=3.785e-03
+pair 候选复核：125/128，d_plus=8.214e-15
+pair 候选复核：126/128，d_plus=4.680e-15
+pair 候选复核：127/128，d_plus=5.142e-15
+pair 候选复核：128/128，d_plus=4.310e-02
+E04 正式实验结果目录：experiments\E04_global_ambiguity\run_001
+程序判定：NO_NON_C2_EXACT_COLLISION_FOUND_WITHIN_BUDGET

@@ -1,0 +1,13 @@
+{
+  "experiment_id": "E06",
+  "run_id": "run_001",
+  "authorized": true,
+  "authorized_by": "researcher",
+  "authorization_source": "Codex task message: 开始训练",
+  "authorized_on": "2026-08-20",
+  "scope": "4 cells x 3 preregistered seeds x 50 epochs; validation checkpoint selection only",
+  "config_sha256": "07056443bf891290c1a1ad67c44ba5065cf750e27337371eb893116cd74c09e1",
+  "pre_run_audit_sha256": "7402671ed3f0b74a878fe2dbf6b73f5c7218c2ee16a2a88fd38f5890aea24c4f",
+  "locked_test_authorized": false,
+  "note": "This authorization permits formal training only. It does not permit opening the frozen test split."
+}

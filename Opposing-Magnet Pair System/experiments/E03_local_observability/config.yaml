@@ -1,0 +1,107 @@
+{
+  "experiment_id": "E03",
+  "run_id": "run_001",
+  "status": "PRE_REGISTERED",
+  "protocol": {
+    "path": "docs/experiment_protocol.md",
+    "version": "v1.0",
+    "approved_on": "2026-08-18"
+  },
+  "seed": 2026081803,
+  "source": {
+    "git_head_at_preregistration": "2869427d0333ff623742a4d5eb4be079de093d05",
+    "forward_model_path": "magnet_model.py",
+    "forward_model_sha256": "a2174bb86d8e32a745c73431496f778a609fa0ab5fbd9a9a00a447646fe79d0e",
+    "sensor_layout_source": "lstm_data_generation.py",
+    "sensor_layout_source_sha256": "60804a11aa4c1ca98481622a346e1e16348285618ca8e6a5cc61a55bc775e6a1",
+    "symmetry_reference_path": "symmetry_audit.py",
+    "symmetry_reference_sha256": "4ae74ab7b9a2987e8fafbd124058798d4b6325c43e7ce3b00497d578046c5e24"
+  },
+  "sensor_layout": {
+    "count": 25,
+    "axes_per_sensor": 3,
+    "signed_components": true,
+    "position_unit": "m",
+    "field_unit": "T"
+  },
+  "magnet": {
+    "radius_m": 0.005,
+    "height_m": 0.01,
+    "magnetization_a_per_m": 950000.0,
+    "relative_permeability": 1.0997785406
+  },
+  "opposing_pair": {
+    "center_separation_m": 0.01,
+    "moments": ["-Yt", "+Yt"]
+  },
+  "single_magnet": {
+    "position": "pose center",
+    "moment": "+Yt(alpha,beta)",
+    "gamma_dependency": "none by construction"
+  },
+  "workspace": {
+    "x_m": [-0.06, 0.06],
+    "y_m": [-0.06, 0.06],
+    "z_m": [0.05, 0.15],
+    "alpha_deg": [0.0, 360.0],
+    "beta_deg": [10.0, 170.0],
+    "gamma_deg": [0.0, 360.0]
+  },
+  "sampling": {
+    "smoke_pose_count": 32,
+    "main_pose_count": 10000,
+    "shared_pose_set_across_conditions": true,
+    "statistical_unit": "independent pose",
+    "nonperiodic_boundary_margin": "maximum finite-difference step",
+    "periodic_angles": ["alpha_deg", "gamma_deg"]
+  },
+  "finite_difference": {
+    "scheme": "second-order central",
+    "primary_position_step_m": 0.0001,
+    "primary_angle_step_deg": 0.1,
+    "position_steps_m": [0.00005, 0.0001, 0.0002],
+    "angle_steps_deg": [0.05, 0.1, 0.2],
+    "angle_derivative_unit": "radian"
+  },
+  "pose_column_scales": {
+    "x_m": 0.001,
+    "y_m": 0.001,
+    "z_m": 0.001,
+    "alpha_deg": 1.0,
+    "beta_deg": 1.0,
+    "gamma_deg": 1.0
+  },
+  "observation_normalization": {
+    "actual_raw_comparison": true,
+    "fixed_global_amplitude_match": "median_norm_pair / median_norm_single",
+    "pose_dependent_amplitude_matching": false,
+    "relative_jacobian": "J_scaled / max(norm(B), epsilon)",
+    "relative_norm_epsilon": "max(float64_tiny, 1e-12 * condition_median_field_norm)",
+    "low_signal_threshold": "1e-6 * condition_median_field_norm",
+    "exclude_low_signal_samples": false,
+    "whitening": "identity equal-variance surrogate",
+    "real_noise_uncertainty_claim_allowed": false
+  },
+  "effective_rank": {
+    "primary_relative_singular_value_threshold": 1e-6,
+    "sensitivity_thresholds": [1e-4, 1e-6, 1e-8]
+  },
+  "preregistered_thresholds": {
+    "absolute_numerical_floor": 1e-12,
+    "pair_gamma_median_floor_multiplier": 100.0,
+    "pair_gamma_p05_floor_multiplier": 10.0,
+    "pair_rank6_fraction_min": 0.9,
+    "single_rank6_fraction_max": 0.1,
+    "step_convergence_median_relative_max": 0.05,
+    "step_convergence_p95_relative_max": 0.2
+  },
+  "strata": {
+    "z_mm_edges": [50, 75, 100, 125, 150],
+    "beta_deg_edges": [10, 30, 60, 120, 150, 170],
+    "gamma_deg_step": 45,
+    "xy_radius_mm_edges": [0, 30, 60, 90]
+  },
+  "uses_dataset": false,
+  "uses_checkpoint": false,
+  "runs_model_training": false
+}

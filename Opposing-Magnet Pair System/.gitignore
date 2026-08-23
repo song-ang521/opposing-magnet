@@ -1,0 +1,7 @@
+# E05 generated datasets are identified by manifests and hashes, not stored in Git.
+data/simulated/
+experiments/E05_minimal_data_freeze/smoke/data/
+
+# Python runtime cache.
+__pycache__/
+*.py[cod]

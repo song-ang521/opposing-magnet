@@ -1,0 +1,7 @@
+# Keep byte-sensitive E06 result artifacts reproducible across Windows and Linux.
+experiments/E06_magnet_time_2x2/run_001/*.json text eol=lf
+experiments/E06_magnet_time_2x2/run_001/*.sha256 text eol=lf
+experiments/E06_magnet_time_2x2/run_001/*.sh text eol=lf
+experiments/E06_magnet_time_2x2/run_001/*.log text eol=lf
+experiments/E06_magnet_time_2x2/run_001/*.txt text eol=lf
+experiments/E06_magnet_time_2x2/run_001/failures.csv text eol=crlf

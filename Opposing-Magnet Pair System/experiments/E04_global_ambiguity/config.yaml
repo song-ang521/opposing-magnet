@@ -1,0 +1,131 @@
+{
+  "experiment_id": "E04",
+  "run_id": "run_001",
+  "status": "PRE_REGISTERED",
+  "protocol": {
+    "path": "docs/experiment_protocol.md",
+    "version": "v1.0",
+    "preregistered_on": "2026-08-18"
+  },
+  "seeds": {
+    "reference": 2026081804,
+    "query": 2026081805,
+    "controls": 2026081806
+  },
+  "source": {
+    "git_head_at_preregistration": "2869427d0333ff623742a4d5eb4be079de093d05",
+    "forward_model_path": "magnet_model.py",
+    "forward_model_sha256": "a2174bb86d8e32a745c73431496f778a609fa0ab5fbd9a9a00a447646fe79d0e",
+    "sensor_layout_source": "lstm_data_generation.py",
+    "sensor_layout_source_sha256": "60804a11aa4c1ca98481622a346e1e16348285618ca8e6a5cc61a55bc775e6a1",
+    "symmetry_reference_path": "symmetry_audit.py",
+    "symmetry_reference_sha256": "4ae74ab7b9a2987e8fafbd124058798d4b6325c43e7ce3b00497d578046c5e24"
+  },
+  "runtime": {
+    "required_scipy_version_observed": "1.13.1",
+    "float_dtype": "float64",
+    "search_engine": "scipy.spatial.cKDTree",
+    "optimizer": "scipy.optimize.least_squares"
+  },
+  "sensor_layout": {
+    "count": 25,
+    "axes_per_sensor": 3,
+    "signed_components": true,
+    "observation_dimension": 75,
+    "position_unit": "m",
+    "field_unit": "T"
+  },
+  "magnet": {
+    "radius_m": 0.005,
+    "height_m": 0.01,
+    "magnetization_a_per_m": 950000.0,
+    "relative_permeability": 1.0997785406
+  },
+  "opposing_pair": {
+    "center_separation_m": 0.01,
+    "moments": ["-Yt", "+Yt"],
+    "known_equivalence": "C2"
+  },
+  "single_magnet": {
+    "position": "pose center",
+    "moment": "+Yt(alpha,beta)",
+    "known_equivalence": "continuous gamma rotation"
+  },
+  "workspace": {
+    "x_m": [-0.06, 0.06],
+    "y_m": [-0.06, 0.06],
+    "z_m": [0.05, 0.15],
+    "alpha_deg": [0.0, 360.0],
+    "beta_deg": [10.0, 170.0],
+    "gamma_deg": [0.0, 360.0]
+  },
+  "sampling": {
+    "method": "scrambled Sobol",
+    "formal_reference_count": 32768,
+    "formal_query_count": 8192,
+    "formal_control_count_per_type": 256,
+    "smoke_reference_count": 2048,
+    "smoke_query_count": 512,
+    "smoke_control_count_per_type": 32,
+    "shared_natural_poses_across_conditions": true,
+    "controls_excluded_from_natural_rates": true
+  },
+  "observation_distance": {
+    "primary": "2*norm(B1-B2)/(norm(B1)+norm(B2)+epsilon)",
+    "opposite_field_control": "2*norm(B1+B2)/(norm(B1)+norm(B2)+epsilon)",
+    "epsilon": "float64_tiny",
+    "strict_same_field_threshold": 1e-10,
+    "exploratory_relative_thresholds": [1e-8, 1e-6, 1e-4],
+    "exploratory_thresholds_are_real_noise_claims": false,
+    "raw_rms_field_difference_reported": true,
+    "fixed_global_amplitude_match": "median_norm_pair_reference / median_norm_single_reference",
+    "pose_dependent_amplitude_matching": false
+  },
+  "pose_equivalence": {
+    "rotation_metric": "SO(3) geodesic angle from full rotation matrices",
+    "pair_quotient": "min(dR(R1,R2), dR(R1,R2*diag(-1,-1,1)))",
+    "single_quotient": "position and Yt direction; gamma ignored",
+    "local_position_threshold_m": 0.001,
+    "local_rotation_threshold_deg": 1.0,
+    "exact_control_position_tolerance_m": 1e-8,
+    "exact_control_rotation_tolerance_rad": 1e-8
+  },
+  "nearest_neighbor_search": {
+    "dimensions": 75,
+    "neighbors_per_query": 256,
+    "approximation_epsilon": 0.0,
+    "workers": -1,
+    "require_non_equivalent_candidate_for_every_query": true
+  },
+  "refinement": {
+    "top_unique_candidates_per_condition": 128,
+    "query_pose_fixed": true,
+    "optimized_pose": "reference pose",
+    "bounded_to_workspace": true,
+    "max_function_evaluations": 2000,
+    "finite_return_fraction_min": 0.95,
+    "strict_recheck_candidate_threshold": 1e-8
+  },
+  "controls": {
+    "single_gamma_shift_deg_range": [30.0, 330.0],
+    "pair_c2_same_field": true,
+    "pair_gamma180_opposite_field": true,
+    "required_retrieval_recall": 1.0,
+    "required_physical_residual_max": 1e-10
+  },
+  "strata": {
+    "z_mm_edges": [50, 75, 100, 125, 150],
+    "beta_deg_edges": [10, 30, 60, 120, 150, 170],
+    "gamma_deg_step": 45,
+    "xy_radius_mm_edges": [0, 30, 60, 90]
+  },
+  "verdicts": [
+    "NON_C2_EXACT_COLLISION_FOUND",
+    "NO_NON_C2_EXACT_COLLISION_FOUND_WITHIN_BUDGET",
+    "INCONCLUSIVE"
+  ],
+  "uses_dataset": false,
+  "uses_checkpoint": false,
+  "runs_model_training": false,
+  "real_noise_claim_allowed": false
+}

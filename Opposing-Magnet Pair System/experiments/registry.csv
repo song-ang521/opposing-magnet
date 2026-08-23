@@ -1,0 +1,10 @@
+experiment_id,name,question,status,started_on,completed_on,code_entry,config,result_dir,notes
+E00,旧结果来源与局限审计,旧结果实际证明了什么以及能否复现？,CLOSED_WITH_LIMITATION,2026/8/18,2026/8/18,audit_legacy_checkpoint.py,experiments/E00_legacy_local_audit/config.yaml,experiments/E00_legacy_local_audit,本地来源审计通过；原始对置磁体数据集不可得；经决策终止精确复现
+E01,Gamma 对称性扫描,Gamma+90°与Gamma+180°在有符号磁场中分别意味着什么？,COMPLETED,2026/8/18,2026/8/18,symmetry_audit.py,experiments/E01_E02_symmetry_audit/config.yaml,experiments/E01_E02_symmetry_audit,Gamma+180°对应磁场反号而不是同场
+E02,严格 C2 同场审计,完整C2坐标架变换是否产生相同磁场？,COMPLETED,2026/8/18,2026/8/18,symmetry_audit.py,experiments/E01_E02_symmetry_audit/config.yaml,experiments/E01_E02_symmetry_audit,通过；完整C2变换在数值精度内严格同场
+E03,局部可观测性公平比较,对置磁体能否在排除总体场强影响后提高局部Gamma及六自由度可观测性？,COMPLETED,2026/8/18,2026/8/18,e03_local_observability.py,experiments/E03_local_observability/config.yaml,experiments/E03_local_observability/run_001,强支持H1；仅为L2局部证据；C2分支与全局唯一性仍未解决
+E04,全局二义性搜索,目标工作空间内是否存在非C2严格同场或数值近碰撞位姿对？,COMPLETED,2026/8/18,2026/8/18,e04_global_ambiguity.py,experiments/E04_global_ambiguity/config.yaml,experiments/E04_global_ambiguity/run_001,有限预算内未发现非C2严格同场碰撞；三类控制与完整性检查通过；C2仍存在且不作数学无碰撞或真实噪声结论
+E05,最小可信数据冻结,核心数据是否解耦、episode安全且全程可追溯？,COMPLETED,2026/8/18,2026/8/18,e05_generate_dataset.py / e05_audit_dataset.py,experiments/E05_minimal_data_freeze/config.yaml,experiments/E05_minimal_data_freeze/run_001,DATASET_FREEZE_PASS；300个episode/76800帧；47项检查通过；只允许E06/E07理想仿真公平对照
+E06,磁源结构×时间信息2×2比较,性能改善来自对置结构还是时间先验？,COMPLETED,2026/8/19,2026/8/20,e06_train.py / e06_evaluate.py / e06_audit.py,experiments/E06_magnet_time_2x2/config.yaml,experiments/E06_magnet_time_2x2/run_001,12次训练与一次冻结测试完整通过；结构效应和时间效应均INCONCLUSIVE；绝对C2姿态误差较大；不支持消除C2或可用定位精度结论
+E07,分支压力测试,在无持续标签锚定条件下模型能否保持一次性初始化分支以及冷启动如何失效？,PLANNED,2026/8/23,,尚未实现,experiments/E07_branch_stress/config.draft.yaml,experiments/E07_branch_stress,预注册草案待研究者确认；含严格同输入控制、一次初始化、基础姿态精度准入Gate；未生成数据或运行实验
+E08,鲁棒性与真机扩展,噪声、参数误差和受控真实测量下结论是否仍成立？,PLANNED,,,,,,后续扩展；不阻塞第一版仿真论文初稿

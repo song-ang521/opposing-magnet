@@ -1,0 +1,3 @@
+# Large E06 artifacts are preserved in the hashed external archive.
+train/*/seed_*/best_validation.pt
+test/*/seed_*/predictions.npz

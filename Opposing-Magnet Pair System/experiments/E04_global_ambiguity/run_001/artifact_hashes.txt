@@ -1,0 +1,9 @@
+E04 run_001 关键正式产物 SHA256
+
+metrics.json  5c9574dea9eb5a4c183aae67ecb0fe3f1f96be3de7cc0c9cd1c48f0b9f7fa2d6
+nearest_candidates.csv  f5122b4a889791d38fd2237efb175b7a571b997bdd927f36fbdc520a9421a5b1
+refined_candidates.csv  34dff0e5a0f531e29004100d35377624b1971c01bb113d1431dfa6efb4478295
+controls.csv  79500177fc54cf1f79e92ec9864b60d479165fdd36a20805da97e9a362c1bc0b
+run.log  c36c92db085583835a124a4ab3add31783ef7bdde82ef8edd8ac8f95c4ec394e
+
+说明：以上哈希只覆盖正式程序直接产生的机器结果与运行日志；中文 notes.md 和图表属于运行后的审计说明及可视化，不纳入这组冻结哈希。
