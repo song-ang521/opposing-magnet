@@ -1,4 +1,4 @@
-# 当前主线：E06 已收口，下一步预注册 E07 分支压力测试
+# 当前主线：审阅 E07 分支压力测试预注册草案
 
 **执行原则：完成大于完美。** 先形成一套能复现、能比较、能写成论文初稿的结果，再逐项补充严格性、鲁棒性和真机证据。
 
@@ -108,7 +108,12 @@
 
 ## 七、当前唯一下一步
 
-**只预注册 E07 严格 C2 分支压力测试，暂不实现、不训练。** 预注册必须把“已知初始化分支保持”和“冷启动绝对分支不可辨识”分开，不得使用真实标签持续锚定，也不得把 E06 的无结论改写为正面前提。
+**只审阅 `experiments/E07_branch_stress/plan.md` 第13节六项确认内容，暂不实现、不生成正式数据、不训练。** 草案已把严格同输入冷启动、oracle控制和一次初始化后的学习器分支保持分开，并增加基础姿态精度准入Gate。研究者确认前registry保持`PLANNED`。
+
+**E07草案状态（2026-08-23）：** 已建立 `plan.md`、`config.draft.yaml`、`notes.md`
+和`handoff.md`；尚无正式`config.yaml`、预注册锁、D07数据或代码。建议run_001不训练
+新估计器，只在validation-only准入Gate通过时评价E06-C/D冻结checkpoint；若没有合格
+估计器，允许以`INCONCLUSIVE_BASE_ESTIMATOR_INELIGIBLE`诚实收口。
 
 **E06 正式收口（2026-08-20）：** A/B/C/D × 3 seed × 50 epoch 共12次训练完整结束；12个validation选优checkpoint在读取test前锁定，随后每个checkpoint仅评价一次。训练、checkpoint、history、prediction和统计哈希全部通过，正式run记为 `COMPLETED`。
 
@@ -130,7 +135,7 @@
 
 **E05 当前进度（2026-08-18）：** 正式 `D05_sim_v1/run_001` 已完成，300个episode、76800帧和47项审计全部通过，判定 `DATASET_FREEZE_PASS`。单/对置全量前向复算残差为0，三个split无group/seed交集，`seq_len=1/5/20`跨episode窗口均为0，数据集根摘要为 `d792c659...c370678`。该数据只获准用于E06/E07理想仿真公平对照，不支持真实噪声或真机结论。
 
-**登记状态：** `experiments/registry.csv` 已同步，E03、E04、E05、E06均为 `COMPLETED`；E07为 `PLANNED`。
+**登记状态：** `experiments/registry.csv` 已同步，E03、E04、E05、E06均为 `COMPLETED`；E07为 `PLANNED / DRAFT_NOT_APPROVED`。
 
 ## 八、每次对话结束只记录六项
 

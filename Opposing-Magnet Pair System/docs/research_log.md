@@ -360,3 +360,17 @@
   该报告明确降级为历史代码盘点并写入当前权威结论；
 - 新增项目内 `.gitattributes`，固定E06字节敏感结果文件的跨平台换行规则；
 - 当前仍不训练、不补跑E06，下一步只起草E07预注册供研究者确认。
+
+### E07 预注册草案建立
+
+- 新建 `experiments/E07_branch_stress/`，当前状态保持
+  `PLANNED / DRAFT_NOT_APPROVED`；
+- 草案将严格C2同输入冷启动控制、oracle quotient分支提升控制和冻结学习器分支
+  保持分为三层，不把物理不可辨识性与模型精度混在一起；
+- 建议run_001不训练新估计器，只审计E06-C/D冻结checkpoint；
+- 建议资格Gate只使用E06 validation：episode等权C2 RMSE≤45°且frame P95<90°；
+- 建议生成60条独立D07基础episode，每条保存两个共享完全相同磁场的C2标签视图；
+- 若没有合格估计器，E07-A/B仍可完成，学习器结论记为
+  `INCONCLUSIVE_BASE_ESTIMATOR_INELIGIBLE`；
+- 当前没有生成D07数据、创建代码、Smoke、训练或评价；
+- 下一步唯一事项：研究者审阅并确认E07 `plan.md`第13节六项选择。

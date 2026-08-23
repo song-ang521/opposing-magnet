@@ -1,0 +1,130 @@
+{
+  "experiment_id": "E07",
+  "run_id": "run_001",
+  "status": "DRAFT_NOT_APPROVED",
+  "formal_execution_authorized": false,
+  "drafted_on": "2026-08-23",
+  "question": "严格C2同输入下冷启动是否保持不可辨识，以及一次正确初始化后5帧估计器是否比单帧估计器更稳定地保持分支？",
+  "scope": {
+    "evidence_level": "P4_ideal_simulation_L2_candidate",
+    "new_estimator_training_allowed": false,
+    "new_noise_or_real_hardware_allowed": false,
+    "e06_results_may_be_changed": false
+  },
+  "dependencies": {
+    "e02_status": "COMPLETED",
+    "e05_dataset_id": "D05_sim_v1",
+    "e05_root_digest_sha256": "d792c659f4087df110d262545274f399ce98a8c6a02af3a1f57b31aa9c370678",
+    "e06_status": "COMPLETED",
+    "e06_checkpoint_lock_sha256": "98a7f47023c767f51e7cd997d5be139482a02f2595f5e864b914b37437c35229",
+    "e06_factor_verdicts": {
+      "structure": "INCONCLUSIVE",
+      "time": "INCONCLUSIVE"
+    }
+  },
+  "stress_dataset": {
+    "dataset_id": "D07_branch_stress_v1",
+    "generated": false,
+    "physics": "inherit_D05_ideal_opposing_pair",
+    "noise": "none",
+    "frames_per_episode": 256,
+    "base_episode_count": 60,
+    "generation_seed_formula": "2026082307000 + episode_index_0_to_59",
+    "label_views_per_base_episode": 2,
+    "statistical_group_count": 60,
+    "families": {
+      "static": 12,
+      "decoupled_random_walk": 24,
+      "piecewise_mixed": 24
+    },
+    "c2_views_share_exact_same_field": true,
+    "seed_and_group_overlap_with_D05_allowed": false,
+    "researcher_confirmation_required": true
+  },
+  "candidate_estimators": {
+    "C": "E06 opposing_pair single_frame, three locked seeds",
+    "D": "E06 opposing_pair seq_len_5, three locked seeds",
+    "checkpoint_reselection_allowed": false,
+    "e06_test_for_eligibility_allowed": false,
+    "eligibility_source": "E06 validation only"
+  },
+  "estimator_eligibility_gate": {
+    "episode_equal_c2_rmse_deg_max": 45.0,
+    "frame_c2_p95_deg_strictly_less_than": 90.0,
+    "finite_and_rotation_valid_required": true,
+    "checkpoint_hash_match_required": true,
+    "label_anchor_or_continuity_in_base_prediction_allowed": false,
+    "researcher_confirmation_required": true
+  },
+  "conditions": {
+    "A0": "identical_input_cold_start_control",
+    "B0": "oracle_quotient_one_time_initialization_control",
+    "C1": "eligible_E06_C_one_time_initialization_and_fixed_lift",
+    "D1": "eligible_E06_D_one_time_initialization_and_fixed_lift"
+  },
+  "initialization": {
+    "source": "one-time oracle full rotation anchor for simulation control",
+    "episode_source_frame": 4,
+    "evaluation_step": 0,
+    "selection": "choose predicted C2 candidate closest to R_init in SO3",
+    "persistent_ground_truth_anchor_allowed": false,
+    "future_label_access_allowed": false
+  },
+  "branch_definition": {
+    "authority": "full_rotation_matrix",
+    "c2_candidate_formula": "R_hat @ diag(-1,-1,1)",
+    "gamma_only_decision_allowed": false,
+    "tie_policy": "failure_and_report"
+  },
+  "branch_lift": {
+    "evaluation_step_0": "select_candidate_closest_to_one_time_R_init",
+    "later_frames": "select_candidate_with_minimum_SO3_geodesic_distance_to_previous_selected_rotation",
+    "same_rule_for_C_and_D": true,
+    "fitted_thresholds": false
+  },
+  "primary_metrics": {
+    "identifiability": [
+      "paired_input_max_abs_difference",
+      "paired_prediction_max_rotation_difference",
+      "paired_absolute_branch_accuracy"
+    ],
+    "initialized_tracking": [
+      "episode_any_branch_failure_rate",
+      "true_branch_switches_per_1000_frames",
+      "time_to_first_branch_failure"
+    ],
+    "required_companion": [
+      "episode_equal_c2_rmse_deg",
+      "frame_c2_p95_deg",
+      "position_rmse_mm",
+      "ineligible_seed_list"
+    ]
+  },
+  "identifiability_tolerances": {
+    "paired_field_max_abs_difference": 0.0,
+    "repeated_inference_max_so3_difference_deg": 0.000001,
+    "paired_absolute_branch_accuracy": 0.5
+  },
+  "decision": {
+    "identical_pair_expected_absolute_branch_accuracy": 0.5,
+    "D_vs_C_minimum_relative_failure_rate_reduction": 0.20,
+    "bootstrap_confidence": 0.95,
+    "bootstrap_replicates": 10000,
+    "bootstrap_seed": 2026082317,
+    "ci_lower_must_be_greater_than": 0.0,
+    "all_common_eligible_seed_directions_positive": true,
+    "D_minus_C_episode_equal_c2_rmse_deg_max": 5.0,
+    "no_eligible_estimator_verdict": "INCONCLUSIVE_BASE_ESTIMATOR_INELIGIBLE",
+    "researcher_confirmation_required": true
+  },
+  "forbidden": [
+    "train_new_estimator_in_run_001",
+    "use_E06_test_to_select_checkpoint_or_threshold",
+    "use_D07_to_tune_model_or_branch_rule",
+    "persistent_truth_anchor",
+    "gamma_only_branch_definition",
+    "drop_failed_episodes_or_ineligible_seeds",
+    "claim_absolute_cold_start_disambiguation",
+    "claim_real_noise_or_hardware_performance"
+  ]
+}
